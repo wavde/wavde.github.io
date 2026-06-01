@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="color-scheme" content="dark light" />
   <title>Tejas Wavde: Measurement, experimentation, and causal inference for product.</title>
-  <meta name="description" content="Paid-media measurement, experimentation, and causal inference. Case studies on geo lift, MTA, incrementality, MMM and A/B — plus a PyPI package and essays." />
+  <meta name="description" content="Paid-media measurement, experimentation, causal inference, and time-series forecasting. Case studies on geo lift, MTA, incrementality, MMM, A/B and demand forecasting — plus a PyPI package and essays." />
   <meta name="author" content="Tejas Wavde" />
   <meta name="theme-color" content="#0b0f17" media="(prefers-color-scheme: dark)" />
   <meta name="theme-color" content="#fbfcfe" media="(prefers-color-scheme: light)" />
@@ -52,7 +52,10 @@
       "Propensity Score Matching",
       "Difference-in-Differences",
       "Synthetic Control",
-      "Product Analytics"
+      "Product Analytics",
+      "Time-Series Forecasting",
+      "Demand Forecasting",
+      "SARIMA"
     ]
   }
   </script>
@@ -124,6 +127,27 @@
             <li>Incrementality · conversion lift</li>
             <li>MMM · adstock + Hill</li>
             <li>Cookie loss · ATT</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <h3><a href="https://github.com/wavde/demand-forecasting" target="_blank" rel="noopener">demand-forecasting</a></h3>
+            <span class="pill">Forecasting</span>
+          </div>
+          <p class="card-body">
+            Daily demand forecasting on public retail data, evaluated like
+            production: a seasonal-naive baseline, ETS / SARIMA / LightGBM, and a
+            leakage-free rolling-origin backtest. SARIMA reaches MASE 0.74 —
+            18.5% below baseline — plus a difference-in-differences read that
+            recovers a known +15% promo uplift.
+          </p>
+          <ul class="tag-row" aria-label="Topics">
+            <li>Rolling-origin backtest</li>
+            <li>SARIMA · ETS · LightGBM</li>
+            <li>MASE · sMAPE</li>
+            <li>DiD uplift</li>
+            <li><a href="demand-forecasting.html">Read the write-up&nbsp;→</a></li>
           </ul>
         </article>
 

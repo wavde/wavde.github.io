@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark light" />
+  <title>Demand forecasting: beating a seasonal-naive baseline by 18.5% MASE · Tejas Wavde</title>
+  <meta name="description" content="A reproducible daily demand-forecasting case study on UCI Online Retail II: seasonal-naive baseline, ETS / SARIMA / LightGBM, a rolling-origin backtest, and a difference-in-differences promo read. SARIMA reaches MASE 0.74, 18.5% below baseline." />
+  <meta name="author" content="Tejas Wavde" />
+  <meta name="theme-color" content="#0b0f17" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#fbfcfe" media="(prefers-color-scheme: light)" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Demand forecasting: beating a seasonal-naive baseline by 18.5% MASE" />
+  <meta property="og:description" content="Daily demand forecasting on UCI Online Retail II with a rigorous rolling-origin backtest and a causal promo read. SARIMA reaches MASE 0.74, 18.5% below the seasonal-naive baseline." />
+  <meta property="og:url" content="https://wavde.github.io/demand-forecasting.html" />
+  <meta property="og:site_name" content="Tejas Wavde" />
+  <meta name="twitter:card" content="summary" />
+
+  <link rel="canonical" href="https://wavde.github.io/demand-forecasting.html" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230b0f17'/%3E%3Ctext x='50' y='66' font-family='ui-monospace,monospace' font-size='56' font-weight='700' text-anchor='middle' fill='%237aa7ff'%3Etw%3C/text%3E%3C/svg%3E" />
+
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    /* Article-only additions; the global system lives in styles.css. */
+    .article { max-width: 820px; }
+    .article h2 { margin-top: 8px; }
+    .article h3 { font-size: 19px; font-weight: 600; margin: 36px 0 8px; letter-spacing: -0.01em; }
+    .article p { color: var(--text); }
+    .article p.muted, .article .figcap { color: var(--muted); }
+    .article ul { color: var(--text); padding-left: 20px; }
+    .article li { margin: 6px 0; }
+    figure { margin: 24px 0; }
+    figure img {
+      width: 100%; height: auto; display: block;
+      border: 1px solid var(--border); border-radius: var(--radius);
+      background: #fff;
+    }
+    .figcap { font-size: 13.5px; margin: 8px 2px 0; }
+    .metrics-table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 14.5px; }
+    .metrics-table th, .metrics-table td {
+      text-align: right; padding: 9px 12px; border-bottom: 1px solid var(--border);
+      font-variant-numeric: tabular-nums;
+    }
+    .metrics-table th:first-child, .metrics-table td:first-child {
+      text-align: left; font-family: var(--mono); font-size: 13px;
+    }
+    .metrics-table thead th { color: var(--muted); font-weight: 600; }
+    .metrics-table tr.win td { color: var(--accent); font-weight: 600; }
+    .keystat {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
+      margin: 8px 0 4px; padding: 20px 0; border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .keystat dt { font-size: 30px; font-weight: 600; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+    .keystat dd { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
+    @media (max-width: 640px) { .keystat dt { font-size: 24px; } }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="hero">
+    <div class="container">
+      <nav aria-label="Primary">
+        <a class="brand" href="index.html" aria-label="Home">tw</a>
+        <ul>
+          <li><a href="index.html#work">Work</a></li>
+          <li><a href="index.html#writing">Writing</a></li>
+          <li><a href="index.html#contact">Contact</a></li>
+          <li><a class="nav-ext" href="https://github.com/wavde/demand-forecasting" target="_blank" rel="noopener">Repo&nbsp;↗</a></li>
+        </ul>
+      </nav>
+
+      <div class="hero-content" id="top">
+        <p class="eyebrow">Case study · Time-series forecasting</p>
+        <h1>Forecasting daily demand, and proving it beats the baseline.</h1>
+        <p class="lede">
+          A reproducible study on a public retail dataset: build a seasonal-naive
+          baseline, three models of increasing sophistication, and a leakage-free
+          rolling-origin backtest that measures the lift. Then a short causal
+          detour that recovers a known promo effect.
+        </p>
+        <div class="cta-row">
+          <a class="btn primary" href="https://github.com/wavde/demand-forecasting" target="_blank" rel="noopener">View the code&nbsp;↗</a>
+          <a class="btn ghost" href="index.html#work">← All work</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="container article">
+    <section>
+      <div class="section-head">
+        <h2>Headline result</h2>
+        <p class="section-sub">Mean across a 6-fold rolling-origin backtest, 28-day horizon.</p>
+      </div>
+
+      <dl class="keystat">
+        <div><dt>0.74</dt><dd>SARIMA MASE (1.00 = naive)</dd></div>
+        <div><dt>−18.5%</dt><dd>error vs seasonal-naive (MASE)</dd></div>
+        <div><dt>−21%</dt><dd>error vs seasonal-naive (sMAPE)</dd></div>
+      </dl>
+
+      <p>
+        The target is total daily units sold by a UK online retailer
+        (<a href="https://archive.ics.uci.edu/dataset/502/online+retail+ii" target="_blank" rel="noopener">UCI Online Retail II</a>,
+        739 days). The benchmark is a seasonal-naive forecast — last week's value,
+        repeated. A SARIMA model beats it on <em>every</em> metric, not just the
+        one that flatters it:
+      </p>
+
+      <table class="metrics-table">
+        <thead>
+          <tr><th>model</th><th>sMAPE</th><th>RMSE</th><th>MASE</th><th>vs naive</th></tr>
+        </thead>
+        <tbody>
+          <tr class="win"><td>SARIMA</td><td>29.67</td><td>6,982</td><td>0.741</td><td>+18.5%</td></tr>
+          <tr><td>ETS</td><td>30.63</td><td>7,174</td><td>0.773</td><td>+15.0%</td></tr>
+          <tr><td>seasonal-naive</td><td>37.73</td><td>8,105</td><td>0.910</td><td>0.0%</td></tr>
+          <tr><td>LightGBM</td><td>36.77</td><td>8,502</td><td>0.966</td><td>−6.1%</td></tr>
+        </tbody>
+      </table>
+
+      <figure>
+        <img src="assets/demand-forecasting/backtest.png" alt="Backtested MASE by model, with the MASE = 1 naive line." loading="lazy" />
+        <figcaption class="figcap">Backtested MASE by model. Lower is better; the dashed line is the naive benchmark.</figcaption>
+      </figure>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <h2>The data, and why it's hard</h2>
+      </div>
+      <p>
+        Aggregated to a daily series, the data has three features that decide the
+        modelling:
+      </p>
+      <ul>
+        <li><strong>A hard weekly cycle.</strong> Saturday is a structural zero —
+          the retailer doesn't process orders that day. I treat "closed on
+          Saturday" as a business rule and force those forecasts to zero. The
+          seasonal-naive baseline already gets this from the prior week, so applying
+          the same rule to every model keeps the comparison honest.</li>
+        <li><strong>A Christmas ramp.</strong> Volume builds into November and
+          December, the retailer's peak.</li>
+        <li><strong>Heavy tails.</strong> Occasional large wholesale orders make the
+          daily series spiky (coefficient of variation 0.86 daily vs 0.44 weekly).
+          Those spikes are the bulk of the remaining error.</li>
+      </ul>
+
+      <figure>
+        <img src="assets/demand-forecasting/eda.png" alt="EDA panels: daily series, demand by day of week, demand by month, and the distribution of daily units." loading="lazy" />
+        <figcaption class="figcap">Exploratory view: the series and its rolling mean, weekly and monthly seasonality, and the right-skewed distribution of daily volume.</figcaption>
+      </figure>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <h2>How it's evaluated</h2>
+        <p class="section-sub">Time-based, no leakage, lift measured against an explicit baseline.</p>
+      </div>
+      <p>
+        Every model is scored with <strong>rolling-origin cross-validation</strong>:
+        six consecutive 28-day windows, each model trained only on the data before
+        its window. No shuffling, no peeking. The headline metric is
+        <strong>MASE</strong> — mean absolute error scaled by the in-sample
+        seasonal-naive error — because it is comparable across series and states the
+        improvement over the benchmark directly (MASE&nbsp;&lt;&nbsp;1 means you beat it).
+      </p>
+      <p>
+        The ML model (LightGBM on lag, rolling, and calendar/holiday features,
+        forecast recursively) is the interesting honest result: it does
+        <em>not</em> beat the classical seasonal models on this single rigid-weekly
+        series. That's expected — gradient boosting earns its keep across
+        <em>many</em> series with a global model, not on one smooth aggregate where
+        a well-specified SARIMA is hard to beat. Reporting that is the point.
+      </p>
+
+      <h3>Forecast and error analysis</h3>
+      <figure>
+        <img src="assets/demand-forecasting/forecast.png" alt="SARIMA forecast versus actual on the held-out test window with an 80% prediction interval." loading="lazy" />
+        <figcaption class="figcap">SARIMA forecast vs actual on the most recent test window, with an 80% prediction interval from the state-space model.</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/demand-forecasting/residuals.png" alt="Residuals over the test window and mean residual by day of week." loading="lazy" />
+        <figcaption class="figcap">Residuals are roughly centered through the window; the largest misses are the unpredictable wholesale spikes, not the weekly structure.</figcaption>
+      </figure>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <h2>Causal bonus: recovering a promo effect</h2>
+        <p class="section-sub">Difference-in-differences, checked against a known ground truth.</p>
+      </div>
+      <p>
+        There's no labelled promotion in the data, so I simulate one and check the
+        estimator. A synthetic 24-store × 180-day panel is built from the real
+        demand <em>shape</em> — shared seasonality, store-level scaling, noise — and
+        a known <strong>+15%</strong> uplift is applied to treated stores in the
+        post period. A two-way fixed-effects difference-in-differences on log demand
+        (store fixed effects absorb level, date fixed effects absorb the common
+        seasonal movement) recovers the truth:
+      </p>
+      <dl class="keystat">
+        <div><dt>+15%</dt><dd>injected uplift (ground truth)</dd></div>
+        <div><dt>+14.9%</dt><dd>DiD estimate</dd></div>
+        <div><dt>±0.7pp</dt><dd>95% CI [14.2%, 15.6%]</dd></div>
+      </dl>
+      <p class="muted">
+        Same recover-the-truth discipline as the rest of my measurement work: state
+        the method, recover a known answer, report the interval.
+      </p>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <h2>Reproduce it</h2>
+      </div>
+      <p>
+        Public data (no Kaggle auth), deterministic, one command. The download
+        script pulls Online Retail II straight from UCI; raw data is never committed.
+      </p>
+      <ul>
+        <li><code>pip install -r requirements.txt</code></li>
+        <li><code>python run.py</code> — downloads, backtests, writes every figure and the metrics report</li>
+        <li><code>pytest -q</code> — 26 tests (metrics, feature-leakage, baselines, backtest, DiD)</li>
+      </ul>
+      <div class="cta-row" style="margin-top:24px">
+        <a class="btn primary" href="https://github.com/wavde/demand-forecasting" target="_blank" rel="noopener">View the code on GitHub&nbsp;↗</a>
+        <a class="btn ghost" href="index.html#work">← All work</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>© <span id="year"></span> Tejas Wavde · <a href="https://github.com/wavde/wavde.github.io" target="_blank" rel="noopener">View source</a></p>
+    </div>
+  </footer>
+
+  <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+</body>
+</html>
