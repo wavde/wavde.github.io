@@ -123,6 +123,12 @@ nav[aria-label="Primary"] a {
   font-size: 14.5px;
   transition: color .15s var(--ease);
 }
+/* Taller hit area for touch without changing the visual layout. */
+nav[aria-label="Primary"] li a {
+  display: inline-block;
+  padding: 8px 0;
+  margin: -8px 0;
+}
 nav[aria-label="Primary"] a:hover { color: var(--text); text-decoration: none; }
 nav[aria-label="Primary"] .brand { color: var(--accent); font-size: 18px; }
 nav[aria-label="Primary"] .nav-ext { color: var(--text); }

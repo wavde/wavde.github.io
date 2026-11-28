@@ -37,6 +37,7 @@
       background: #fff;
     }
     .figcap { font-size: 13.5px; margin: 8px 2px 0; }
+    .table-scroll { overflow-x: auto; }
     .metrics-table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 14.5px; }
     .metrics-table th, .metrics-table td {
       text-align: right; padding: 9px 12px; border-bottom: 1px solid var(--border);
@@ -110,6 +111,7 @@
         one that flatters it:
       </p>
 
+      <div class="table-scroll" role="region" aria-label="Backtest metrics by model" tabindex="0">
       <table class="metrics-table">
         <thead>
           <tr><th>model</th><th>sMAPE</th><th>RMSE</th><th>MASE</th><th>improvement vs naive</th></tr>
@@ -121,6 +123,7 @@
           <tr><td>LightGBM</td><td>36.77</td><td>8,502</td><td>0.966</td><td>−6.1%</td></tr>
         </tbody>
       </table>
+      </div>
 
       <figure>
         <img src="assets/demand-forecasting/backtest.png" alt="Backtested MASE by model, with the MASE = 1 naive line." loading="lazy" />
