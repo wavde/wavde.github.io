@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="color-scheme" content="dark light" />
+  <meta name="color-scheme" content="light dark" />
   <title>Tejas Wavde · Measurement, experimentation, and causal inference for product</title>
   <meta name="description" content="Case studies, a PyPI package, and essays on measuring what a product change did: AI features scored by LLM judges, A/B tests and quasi-experiments, paid-media measurement, and forecasting." />
   <meta name="author" content="Tejas Wavde" />
-  <meta name="theme-color" content="#0f1218" media="(prefers-color-scheme: dark)" />
-  <meta name="theme-color" content="#fbfaf7" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#f8f7f3" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#141413" media="(prefers-color-scheme: dark)" />
 
   <!-- Open Graph / social -->
   <meta property="og:type" content="website" />
@@ -22,7 +22,7 @@
   <meta name="twitter:description" content="Case studies, a PyPI package, and essays on measuring AI features, A/B tests, paid media, and forecasts." />
 
   <link rel="canonical" href="https://wavde.github.io/" />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230b0f17'/%3E%3Ctext x='50' y='66' font-family='ui-monospace,monospace' font-size='56' font-weight='700' text-anchor='middle' fill='%237aa7ff'%3Etw%3C/text%3E%3C/svg%3E" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23141413'/%3E%3Ctext x='50' y='66' font-family='ui-monospace,monospace' font-size='56' font-weight='700' text-anchor='middle' fill='%235ccfbf'%3Etw%3C/text%3E%3C/svg%3E" />
 
   <link rel="stylesheet" href="styles.css" />
 
@@ -64,446 +64,268 @@
 <body>
   <a class="skip" href="#main">Skip to content</a>
 
-  <header class="container">
-    <nav aria-label="Primary">
-      <a class="brand" href="#top" aria-label="Tejas Wavde, home">tw</a>
-      <ul>
-        <li><a href="#work">Work</a></li>
-        <li><a href="#writing">Writing</a></li>
-        <li><a href="#contact">Contact</a></li>
-        <li><a class="nav-ext" href="https://github.com/wavde" target="_blank" rel="noopener">GitHub&nbsp;↗</a></li>
-      </ul>
-    </nav>
-  </header>
-
   <main id="main" class="container">
 
     <section class="intro" id="top" aria-labelledby="name-h">
-      <h1 id="name-h">Tejas Wavde</h1>
-      <p class="tagline">Measurement, experimentation, and causal inference for product.</p>
-      <figure class="pov">
-        <blockquote cite="https://github.com/wavde/wavde/blob/main/writing/which-number-supports-which-decision.md">
-          <p class="pov-lead">When someone shows you a number about an AI feature, ask two questions before acting on it: what was randomized, and who labeled the outcome?</p>
-          <p>A number supports a decision only if the randomization sits at the decision being made and the outcome is anchored to human judgment by a random sample. Otherwise it's a screen: useful for deciding what to test, not for deciding what to ship.</p>
-        </blockquote>
-        <figcaption>From <a href="https://github.com/wavde/wavde/blob/main/writing/which-number-supports-which-decision.md" target="_blank" rel="noopener">Which number supports which decision</a></figcaption>
-      </figure>
-      <p class="bio">
-        The work below is the evidence behind that rule: case studies, the
-        <a href="https://pypi.org/project/experiment-toolkit/" target="_blank" rel="noopener"><code>experiment-toolkit</code></a>
-        Python package, and essays on A/B tests and quasi-experiments, AI features, paid-media
-        measurement, and forecasting. Most projects check the method against a known answer on
-        simulated data or a randomized benchmark on public data, and end with a decision rule.
+      <div class="intro-id">
+        <!-- Photo slot. To use a headshot, replace this div with:
+             <img class="avatar" src="assets/headshot.jpg" alt="Tejas Wavde" width="240" height="240" /> -->
+        <div class="avatar" aria-hidden="true">tw</div>
+        <div class="intro-name">
+          <h1 id="name-h">Tejas Wavde</h1>
+          <p class="role">Data scientist · Experimentation &amp; causal inference</p>
+        </div>
+      </div>
+      <p class="statement">
+        I measure what a product change actually did: AI features scored by LLM judges, A/B tests
+        and quasi-experiments, paid media, and forecasts. Most projects check the method against a
+        known answer and end with a decision rule.
       </p>
-      <nav aria-label="Themes">
-        <ul class="themes">
-          <li><a href="#ai"><span class="n">01</span>Measuring AI features</a></li>
-          <li><a href="#causal"><span class="n">02</span>Experiments &amp; causal inference</a></li>
-          <li><a href="#marketing"><span class="n">03</span>Marketing measurement</a></li>
-          <li><a href="#forecasting"><span class="n">04</span>Forecasting</a></li>
-          <li><a href="#product"><span class="n">05</span>Product analytics</a></li>
-          <li><a href="#writing"><span class="n">06</span>Writing</a></li>
-          <li><a href="#fun"><span class="n">07</span>For fun</a></li>
+      <nav aria-label="Profile">
+        <ul class="profile-links">
+          <li><a href="https://github.com/wavde" target="_blank" rel="noopener me">GitHub</a></li>
+          <li><a href="https://pypi.org/project/experiment-toolkit/" target="_blank" rel="noopener">PyPI</a></li>
+          <li><a href="#writing">Writing</a></li>
+          <li><a href="#contact">Contact</a></li>
         </ul>
       </nav>
     </section>
 
-    <section class="start" id="start" aria-labelledby="start-h">
-      <h2 id="start-h">Start here</h2>
-      <ul class="start-list">
+    <figure class="pov">
+      <blockquote cite="https://github.com/wavde/wavde/blob/main/writing/which-number-supports-which-decision.md">
+        <p>When someone shows you a number about an AI feature, ask two questions before acting on it: what was randomized, and who labeled the outcome?</p>
+      </blockquote>
+      <figcaption>From <a href="https://github.com/wavde/wavde/blob/main/writing/which-number-supports-which-decision.md" target="_blank" rel="noopener">Which number supports which decision</a></figcaption>
+    </figure>
+
+    <section class="block" id="work" aria-labelledby="work-h">
+      <div class="block-head">
+        <h2 id="work-h">Selected work</h2>
+        <a class="block-more" href="#more">All work ↓</a>
+      </div>
+      <div class="cards">
+
+        <article class="card">
+          <img class="thumb" src="assets/thumb-llm-judge.svg" width="320" height="200" decoding="async"
+               alt="Line chart: with no true effect, the naive judge's false-positive rate rises from about 15% at 1,000 units per arm to 100% at 50,000, while PPI++ with human labels stays near 5%." />
+          <div class="card-body">
+            <p class="meta">Simulation · experiment-toolkit</p>
+            <h3><a href="https://github.com/wavde/experiment-toolkit/blob/main/docs/llm_judge_results.md" target="_blank" rel="noopener">LLM-as-judge metrics in A/B tests</a></h3>
+            <p class="takeaway">A judge slightly kinder to treatment made a test with no real effect come out significant 99% of the time at 20,000 units per arm; correcting it with 500 human labels per arm (PPI++) kept that near the nominal 5%.</p>
+            <ul class="card-links">
+              <li><a href="https://github.com/wavde/experiment-toolkit/blob/main/docs/llm_judge_results.md" target="_blank" rel="noopener">Results<span class="vh">: LLM-as-judge simulation</span></a></li>
+              <li><a href="https://github.com/wavde/experiment-toolkit#llm-as-judge-simulation" target="_blank" rel="noopener">Code<span class="vh">: LLM-as-judge simulation</span></a></li>
+              <li><a href="https://github.com/wavde/wavde/blob/main/writing/llm-judge-noise-in-ab-tests.md" target="_blank" rel="noopener">Essay<span class="vh">: LLM-as-judge is a noisy metric</span></a></li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="card">
+          <img class="thumb" src="assets/thumb-offline-online.svg" width="320" height="200" loading="lazy" decoding="async"
+               alt="Bar chart of how often each readout ships a change that hurts live traffic: offline judge on the eval-set mix 100%, reweighted to traffic 0%, judge plus human labels reweighted 1%, online A/B test 0%." />
+          <div class="card-body">
+            <p class="meta">Simulation · experiment-toolkit</p>
+            <h3><a href="https://github.com/wavde/experiment-toolkit/blob/main/docs/offline_online_results.md" target="_blank" rel="noopener">Offline LLM evals vs online A/B</a></h3>
+            <p class="takeaway">A change that helped coding prompts but hurt chat shipped in 100% of runs on a coding-heavy eval set and in 0% once the eval was reweighted to live traffic, so an offline win should pick what to test, not replace the test.</p>
+            <ul class="card-links">
+              <li><a href="https://github.com/wavde/experiment-toolkit/blob/main/docs/offline_online_results.md" target="_blank" rel="noopener">Results<span class="vh">: offline evals vs online A/B</span></a></li>
+              <li><a href="https://github.com/wavde/experiment-toolkit#offline-evals-vs-online-ab" target="_blank" rel="noopener">Code<span class="vh">: offline evals vs online A/B</span></a></li>
+              <li><a href="https://github.com/wavde/wavde/blob/main/writing/offline-evals-vs-online-ab.md" target="_blank" rel="noopener">Essay<span class="vh">: an offline eval win is evidence about the eval set</span></a></li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="card">
+          <img class="thumb" src="assets/thumb-ai-mediated.svg" width="320" height="200" loading="lazy" decoding="async"
+               alt="Bar chart of platform-credited conversions divided by true incremental conversions: 2.50 times under random targeting and 3.43 times when the targeting score is 0.95-correlated with intent. A ghost-ads holdout is unbiased at every targeting sharpness." />
+          <div class="card-body">
+            <p class="meta">Simulation · paid-media-playbook</p>
+            <h3><a href="https://github.com/wavde/paid-media-playbook/blob/main/case-studies/06-ai-mediated-measurement/results.md" target="_blank" rel="noopener">When the algorithm runs the campaign</a></h3>
+            <p class="takeaway">The platform credited itself with 2.50x the conversions its ads actually caused, rising to 3.43x as targeting sharpened, while a ghost-ads holdout stayed unbiased.</p>
+            <ul class="card-links">
+              <li><a href="https://github.com/wavde/paid-media-playbook/blob/main/case-studies/06-ai-mediated-measurement/results.md" target="_blank" rel="noopener">Results<span class="vh">: AI-mediated measurement</span></a></li>
+              <li><a href="https://github.com/wavde/paid-media-playbook/tree/main/case-studies/06-ai-mediated-measurement" target="_blank" rel="noopener">Case study<span class="vh">: AI-mediated measurement</span></a></li>
+              <li><a href="https://github.com/wavde/wavde/blob/main/writing/ai-mediated-marketing-measurement.md" target="_blank" rel="noopener">Essay<span class="vh">: measuring marketing when the algorithm runs the campaign</span></a></li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="card">
+          <img class="thumb" src="assets/thumb-ai-analyst.svg" width="320" height="200" loading="lazy" decoding="async"
+               alt="Bar chart of an AI analyst's correct answers out of 40: 13 with no context, 15 with the schema catalog only, and 40 with the full context pack. 19 of the 27 no-context misses were the right answer computed in the wrong time zone." />
+          <div class="card-body">
+            <p class="meta">Evaluation · 860 graded answers</p>
+            <h3><a href="https://github.com/wavde/product-analytics-deepdive/tree/main/case-studies/04-ai-analyst-reliability" target="_blank" rel="noopener">What stops an AI analyst giving wrong numbers?</a></h3>
+            <p class="takeaway">Written business definitions took the model from 13 to 40 of 40 correct answers; most of its misses without them were the right answer in the wrong time zone.</p>
+            <ul class="card-links">
+              <li><a href="https://github.com/wavde/product-analytics-deepdive/tree/main/case-studies/04-ai-analyst-reliability" target="_blank" rel="noopener">Case study<span class="vh">: AI analyst reliability</span></a></li>
+              <li><a href="https://github.com/wavde/product-analytics-deepdive/tree/main/case-studies/04-ai-analyst-reliability/results" target="_blank" rel="noopener">Results<span class="vh">: AI analyst reliability</span></a></li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="card">
+          <img class="thumb" src="assets/thumb-hillstrom.svg" width="320" height="200" loading="lazy" decoding="async"
+               alt="Bar chart of the share of incremental visits reached by the top 20% of customers: 72.2% by propensity on Criteo display, 25.9% by propensity and 27.8% by an uplift model on the Hillstrom e-mail test, and 20% for random targeting." />
+          <div class="card-body">
+            <p class="meta">Public randomized data · Hillstrom</p>
+            <h3><a href="https://github.com/wavde/paid-media-playbook/blob/main/case-studies/08-hillstrom-email-uplift/results.md" target="_blank" rel="noopener">Did it replicate?</a></h3>
+            <p class="takeaway">On a second randomized dataset the top 20% by propensity held 25.9% of incremental visits, not the 72.2% seen on Criteo, so the earlier targeting rule was revised.</p>
+            <ul class="card-links">
+              <li><a href="https://github.com/wavde/paid-media-playbook/blob/main/case-studies/08-hillstrom-email-uplift/results.md" target="_blank" rel="noopener">Results<span class="vh">: Hillstrom replication</span></a></li>
+              <li><a href="https://github.com/wavde/paid-media-playbook/tree/main/case-studies/08-hillstrom-email-uplift" target="_blank" rel="noopener">Case study<span class="vh">: Hillstrom replication</span></a></li>
+              <li><a href="https://github.com/wavde/wavde/blob/main/writing/uplift-targeting-replication-hillstrom.md" target="_blank" rel="noopener">Essay<span class="vh">: it didn't replicate</span></a></li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="card">
+          <img class="thumb" src="assets/thumb-forecasting.svg" width="320" height="200" loading="lazy" decoding="async"
+               alt="Bar chart of backtested MASE, lower is better: SARIMA 0.741, ETS 0.773, seasonal-naive baseline 0.910, LightGBM 0.966." />
+          <div class="card-body">
+            <p class="meta">Public data · UCI Online Retail II</p>
+            <h3><a href="demand-forecasting.html">Daily demand forecasting</a></h3>
+            <p class="takeaway">On a 6-fold rolling-origin backtest SARIMA had 18.5% lower error than a seasonal-naive baseline, and LightGBM didn't beat the classical models on this single series.</p>
+            <ul class="card-links">
+              <li><a href="demand-forecasting.html">Write-up<span class="vh">: demand forecasting</span></a></li>
+              <li><a href="https://github.com/wavde/demand-forecasting" target="_blank" rel="noopener">Code<span class="vh">: demand-forecasting</span></a></li>
+              <li><a href="https://github.com/wavde/wavde/blob/main/writing/when-boosting-loses-to-sarima.md" target="_blank" rel="noopener">Essay<span class="vh">: when boosting loses to SARIMA</span></a></li>
+            </ul>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <section class="block" id="more" aria-labelledby="more-h">
+      <div class="block-head">
+        <h2 id="more-h">More work</h2>
+      </div>
+      <div class="index">
+
+        <section class="group" id="ai" aria-labelledby="ai-h">
+          <h3 id="ai-h">Measuring AI features</h3>
+          <ul class="rows">
+            <li>
+              <a class="row-title" href="https://github.com/wavde/causal-inference-playbook/tree/main/case-studies/07-ai-feature-adoption" target="_blank" rel="noopener">Can you trust an opt-in AI feature's impact estimate?</a>
+              <p>When users opt in because their need is rising, adjusted estimates were biased by +0.72 to +0.84 sessions/week against a true effect of 1.24, and a placebo test caught it only 6.2–6.5% of the time.</p>
+              <p class="row-links"><a href="https://github.com/wavde/causal-inference-playbook/blob/main/case-studies/07-ai-feature-adoption/results.md" target="_blank" rel="noopener">Results<span class="vh">: opt-in AI feature adoption</span></a><a href="https://github.com/wavde/wavde/blob/main/writing/opt-in-ai-adoption-observational-bias.md" target="_blank" rel="noopener">Essay<span class="vh">: opt-in AI features</span></a></p>
+            </li>
+            <li>
+              <a class="row-title" href="https://github.com/wavde/causal-inference-playbook/tree/main/case-studies/08-rollout-vs-holdout" target="_blank" rel="noopener">Staggered rollout or fixed holdout?</a>
+              <p>The staggered rollout shipped a fading novelty effect in 100% of replications; a fixed holdout shipped it in 4.7%.</p>
+              <p class="row-links"><a href="https://github.com/wavde/wavde/blob/main/writing/staggered-rollout-vs-holdout.md" target="_blank" rel="noopener">Essay<span class="vh">: a staggered rollout can't see novelty</span></a></p>
+            </li>
+            <li>
+              <a class="row-title" href="https://github.com/wavde/experiment-toolkit/blob/main/docs/llm_judge_results.md#4-human-labels-needed-for-80-power-20000-judged-units-per-arm" target="_blank" rel="noopener">How many human labels a judged metric needs</a>
+              <p>With a judge that is 95% accurate, 982 labels per arm instead of 4,126.</p>
+            </li>
+            <li>
+              <a class="row-title" href="https://github.com/wavde/wavde/blob/main/writing/real-judge-audit-mt-bench.md" target="_blank" rel="noopener">A real LLM judge favours the winner</a>
+              <p>GPT-4 audited against expert humans on MT-Bench.</p>
+            </li>
+            <li>
+              <a class="row-title" href="https://github.com/wavde/wavde/blob/main/writing/silent-judge-drift.md" target="_blank" rel="noopener">When the judge changes mid-test</a>
+              <p>Human labels drawn at random across the whole test kept PPI++ valid under every drift tested.</p>
+            </li>
+            <li>
+              <a class="row-title" href="https://github.com/wavde/experiment-toolkit#generated-creatives-picked-by-a-bandit" target="_blank" rel="noopener">The lift of a creative a bandit picked</a>
+              <p>Quote it only from traffic the bandit never learned from.</p>
+            </li>
+          </ul>
+        </section>
+
+        <section class="group" id="causal" aria-labelledby="causal-h">
+          <h3 id="causal-h">Experiments &amp; causal inference</h3>
+          <ul class="rows">
+            <li>
+              <a class="row-title" href="https://github.com/wavde/causal-inference-playbook" target="_blank" rel="noopener">Causal inference playbook</a>
+              <p>Eight worked cases, each with a memo: CUPED, synthetic control, difference-in-differences, propensity methods, sequential testing, and switchbacks.</p>
+              <p class="row-links"><a href="https://github.com/wavde/wavde/blob/main/writing/twfe-lies-on-staggered-rollouts.md" target="_blank" rel="noopener">Essay<span class="vh">: when TWFE lies</span></a></p>
+            </li>
+            <li>
+              <a class="row-title" href="https://github.com/wavde/causal-inference-playbook/tree/main/case-studies/04-propensity-score/lalonde" target="_blank" rel="noopener">LaLonde, revisited</a>
+              <p>With survey controls in place of randomized ones, the naive estimate reads about −$8,500 against a benchmark of about +$1,794; matching, IPW, and AIPW bring it back to a positive, benchmark-sized value.</p>
+              <p class="row-links"><a href="https://github.com/wavde/wavde/blob/main/writing/what-lalonde-taught-me.md" target="_blank" rel="noopener">Essay<span class="vh">: LaLonde, revisited</span></a></p>
+            </li>
+            <li>
+              <a class="row-title" href="https://github.com/wavde/experiment-toolkit" target="_blank" rel="noopener">experiment-toolkit</a>
+              <p>A small, typed, tested Python package (v0.3.0): CUPED-aware sample size, always-valid mSPRT p-values, delta-method ratio metrics, staggered DiD, sensitivity bounds, and the AI-measurement modules above.</p>
+              <p class="row-links"><a href="https://pypi.org/project/experiment-toolkit/" target="_blank" rel="noopener">PyPI<span class="vh">: experiment-toolkit</span></a><a href="https://github.com/wavde/wavde/blob/main/writing/finding-and-fixing-msprt-bug.md" target="_blank" rel="noopener">Essay<span class="vh">: finding and fixing an mSPRT bug</span></a></p>
+            </li>
+          </ul>
+        </section>
+
+        <section class="group" id="marketing" aria-labelledby="marketing-h">
+          <h3 id="marketing-h">Marketing measurement</h3>
+          <ul class="rows">
+            <li>
+              <a class="row-title" href="https://github.com/wavde/paid-media-playbook/tree/main/case-studies/07-criteo-uplift" target="_blank" rel="noopener">Propensity vs uplift targeting</a>
+              <p>On Criteo's randomized data, platform-credited visits were 4.71x the incremental visits when everyone was targeted and 8.58x for the top 5% by propensity.</p>
+              <p class="row-links"><a href="https://github.com/wavde/paid-media-playbook/blob/main/case-studies/07-criteo-uplift/results.md" target="_blank" rel="noopener">Results<span class="vh">: Criteo uplift</span></a><a href="https://github.com/wavde/wavde/blob/main/writing/propensity-vs-uplift-targeting-criteo.md" target="_blank" rel="noopener">Essay<span class="vh">: the targeting model already knows who would convert</span></a></p>
+            </li>
+            <li>
+              <a class="row-title" href="https://github.com/wavde/paid-media-playbook" target="_blank" rel="noopener">Paid-media playbook</a>
+              <p>Geo lift, attribution, conversion-lift tests, media mix modeling, and web attribution, each with a decision memo.</p>
+              <p class="row-links"><a href="https://github.com/wavde/paid-media-playbook/tree/main/case-studies/00-method-selection" target="_blank" rel="noopener">Which method when</a></p>
+            </li>
+          </ul>
+        </section>
+
+        <section class="group" id="forecasting" aria-labelledby="forecasting-h">
+          <h3 id="forecasting-h">Forecasting</h3>
+          <ul class="rows">
+            <li>
+              <a class="row-title" href="https://github.com/wavde/demand-forecasting/blob/main/docs/pretrained_results.md" target="_blank" rel="noopener">Pretrained forecaster vs SARIMA</a>
+              <p>Zero-shot Chronos-Bolt didn't beat SARIMA with full history (UK MASE 0.784 vs 0.741), but did with only the last 56 days (0.729 vs 0.850).</p>
+              <p class="row-links"><a href="https://github.com/wavde/demand-forecasting#pretrained-forecaster-vs-sarima" target="_blank" rel="noopener">Code<span class="vh">: pretrained forecaster vs SARIMA</span></a><a href="https://github.com/wavde/wavde/blob/main/writing/pretrained-forecasters-vs-sarima.md" target="_blank" rel="noopener">Essay<span class="vh">: pretrained forecasters vs SARIMA</span></a></p>
+            </li>
+          </ul>
+        </section>
+
+        <section class="group" id="product" aria-labelledby="product-h">
+          <h3 id="product-h">Product analytics</h3>
+          <ul class="rows">
+            <li>
+              <a class="row-title" href="https://github.com/wavde/product-analytics-deepdive" target="_blank" rel="noopener">Product analytics deep dive</a>
+              <p>Funnels, cohort retention, RFM and k-means segmentation, and a north-star metric memo, in SQL tested on DuckDB.</p>
+              <p class="row-links"><a href="https://github.com/wavde/wavde/blob/main/writing/picking-a-north-star-metric.md" target="_blank" rel="noopener">Essay<span class="vh">: picking a north-star metric</span></a></p>
+            </li>
+            <li>
+              <a class="row-title" href="https://github.com/wavde/analytics-sandbox" target="_blank" rel="noopener">Analytics SQL reference</a>
+              <p>18 window-function problems framed as production scenarios, with worked solutions.</p>
+            </li>
+          </ul>
+        </section>
+
+      </div>
+    </section>
+
+    <section class="block" id="writing" aria-labelledby="writing-h">
+      <div class="block-head">
+        <h2 id="writing-h">Writing</h2>
+        <a class="block-more" href="https://github.com/wavde/wavde/tree/main/writing" target="_blank" rel="noopener">All essays ↗</a>
+      </div>
+
+      <ul class="rows start" id="start" aria-label="Start here">
         <li>
-          <a href="https://github.com/wavde/wavde/blob/main/writing/which-number-supports-which-decision.md" target="_blank" rel="noopener">Which number supports which decision: measuring AI features</a>
+          <a class="row-title" href="https://github.com/wavde/wavde/blob/main/writing/which-number-supports-which-decision.md" target="_blank" rel="noopener">Which number supports which decision: measuring AI features</a>
           <p>Twelve decisions about AI features, the number teams are usually shown for each, and the number that actually supports it.</p>
         </li>
         <li>
-          <a href="https://github.com/wavde/wavde/blob/main/writing/offline-evals-vs-online-ab.md" target="_blank" rel="noopener">An offline eval win is evidence about the eval set</a>
-          <p>A raw offline eval win shipped a change that hurt live traffic in 100% of replications. Use offline evals to choose what to test, and an online A/B to ship.</p>
+          <a class="row-title" href="https://github.com/wavde/wavde/blob/main/writing/offline-evals-vs-online-ab.md" target="_blank" rel="noopener">An offline eval win is evidence about the eval set</a>
+          <p>Use offline evals to choose what to test, and an online A/B to ship.</p>
         </li>
         <li>
-          <a href="https://github.com/wavde/wavde/blob/main/writing/uplift-targeting-replication-hillstrom.md" target="_blank" rel="noopener">It didn't replicate: propensity vs uplift targeting on a second randomized dataset</a>
-          <p>The top 20% by propensity held 72.2% of incremental visits on Criteo and 25.9% on a retailer's e-mail test, so the earlier rule was revised.</p>
+          <a class="row-title" href="https://github.com/wavde/wavde/blob/main/writing/uplift-targeting-replication-hillstrom.md" target="_blank" rel="noopener">It didn't replicate: propensity vs uplift targeting on a second randomized dataset</a>
+          <p>An earlier targeting rule, revised after a second dataset disagreed.</p>
         </li>
       </ul>
-    </section>
-
-    <div id="work">
-
-      <!-- 01 ─────────────────────────────────────────────── -->
-      <section class="theme" id="ai" aria-labelledby="ai-h">
-        <div class="theme-head">
-          <p class="theme-num">01</p>
-          <h2 id="ai-h">Measuring AI features</h2>
-          <p class="theme-lede">
-            When the metric is scored by a model, the feature is opt-in, or a bandit picks the
-            winner, the standard A/B readout breaks in specific, predictable ways. Each project
-            simulates one of them against a known answer and ends with a decision rule.
-          </p>
-        </div>
-        <div class="cards">
-
-          <article class="card">
-            <img class="thumb" src="assets/thumb-llm-judge.svg" width="320" height="200" loading="lazy" decoding="async"
-                 alt="Line chart: with no true effect, the naive judge's false-positive rate rises from about 15% at 1,000 units per arm to 100% at 50,000, while PPI++ with 500 human labels per arm stays near 5%." />
-            <div class="card-body">
-              <h3>LLM-as-judge metrics in A/B tests</h3>
-              <p class="meta">Simulation · experiment-toolkit · llm_judge</p>
-              <p class="takeaway">
-                If the judge is 5 points more lenient on treatment's outputs, a test with no true
-                effect comes out significant 15% of the time at 1,000 units per arm and 99% at
-                20,000. PPI++, which corrects the judge with 500 human labels per arm, stays
-                near the nominal 5% (3.6% to 5.8%).
-              </p>
-              <ul class="card-links">
-                <li><a href="https://github.com/wavde/experiment-toolkit#llm-as-judge-simulation" target="_blank" rel="noopener">Code<span class="vh">: LLM-as-judge simulation</span></a></li>
-                <li><a href="https://github.com/wavde/experiment-toolkit/blob/main/docs/llm_judge_results.md" target="_blank" rel="noopener">Results<span class="vh">: LLM-as-judge simulation</span></a></li>
-                <li><a href="https://github.com/wavde/wavde/blob/main/writing/llm-judge-noise-in-ab-tests.md" target="_blank" rel="noopener">Essay<span class="vh">: LLM-as-judge is a noisy metric</span></a></li>
-              </ul>
-            </div>
-          </article>
-
-          <article class="card">
-            <img class="thumb" src="assets/thumb-offline-online.svg" width="320" height="200" loading="lazy" decoding="async"
-                 alt="Bar chart of how often each readout ships a change that hurts live traffic: offline judge on the eval-set mix 100%, reweighted to traffic 0%, judge plus human labels reweighted 1%, online A/B 0%." />
-            <div class="card-body">
-              <h3>Offline LLM evals vs online A/B</h3>
-              <p class="meta">Simulation · experiment-toolkit · offline_eval</p>
-              <p class="takeaway">
-                A candidate that helps coding prompts but hurts chat shipped in 100% of runs when
-                judged on a coding-heavy eval set, and in 0% once the eval was reweighted to live
-                traffic. No offline fix sees an online-only cost such as added latency, so an
-                offline win should choose what to test online, not replace the test.
-              </p>
-              <ul class="card-links">
-                <li><a href="https://github.com/wavde/experiment-toolkit#offline-evals-vs-online-ab" target="_blank" rel="noopener">Code<span class="vh">: offline evals vs online A/B</span></a></li>
-                <li><a href="https://github.com/wavde/experiment-toolkit/blob/main/docs/offline_online_results.md" target="_blank" rel="noopener">Results<span class="vh">: offline evals vs online A/B</span></a></li>
-                <li><a href="https://github.com/wavde/wavde/blob/main/writing/offline-evals-vs-online-ab.md" target="_blank" rel="noopener">Essay<span class="vh">: an offline eval win is evidence about the eval set</span></a></li>
-              </ul>
-            </div>
-          </article>
-
-          <article class="card">
-            <img class="thumb" src="assets/thumb-opt-in.svg" width="320" height="200" loading="lazy" decoding="async"
-                 alt="Bar chart of difference-in-differences bias in sessions per week: about zero with selection on observed traits or a stable trait, +0.360 with a pre-launch trend that the placebo flags 95% of the time, and +0.724 when users adopt as their need rises, which the placebo flags only 6.5% of the time." />
-            <div class="card-body">
-              <h3>Can you trust an opt-in AI feature's impact estimate?</h3>
-              <p class="meta">Simulation · causal-inference-playbook · case 07</p>
-              <p class="takeaway">
-                A fake-launch placebo catches selection that shows up before launch. When users opt
-                in because their need is rising, the adjusted estimators (AIPW and DiD) were biased
-                by +0.72 to +0.84 sessions/week against a true effect of 1.24, and the placebo
-                flagged them in only 6.2–6.5% of replications. If that channel is plausible, run a
-                holdout.
-              </p>
-              <ul class="card-links">
-                <li><a href="https://github.com/wavde/causal-inference-playbook/tree/main/case-studies/07-ai-feature-adoption" target="_blank" rel="noopener">Case study<span class="vh">: opt-in AI feature adoption</span></a></li>
-                <li><a href="https://github.com/wavde/causal-inference-playbook/blob/main/case-studies/07-ai-feature-adoption/results.md" target="_blank" rel="noopener">Results<span class="vh">: opt-in AI feature adoption</span></a></li>
-                <li><a href="https://github.com/wavde/wavde/blob/main/writing/opt-in-ai-adoption-observational-bias.md" target="_blank" rel="noopener">Essay<span class="vh">: opt-in AI features</span></a></li>
-              </ul>
-            </div>
-          </article>
-
-        </div>
-        <div class="more">
-          <h3 id="ai-more">More on measuring AI features</h3>
-          <ul aria-labelledby="ai-more">
-            <li><a href="https://github.com/wavde/experiment-toolkit/blob/main/docs/llm_judge_results.md#4-human-labels-needed-for-80-power-20000-judged-units-per-arm" target="_blank" rel="noopener">How many human labels a judged metric needs</a>: with a judge that is 95% accurate, 982 labels per arm instead of 4,126.</li>
-            <li><a href="https://github.com/wavde/wavde/blob/main/writing/real-judge-audit-mt-bench.md" target="_blank" rel="noopener">A real LLM judge favours the winner</a>: GPT-4 audited against expert humans on MT-Bench.</li>
-            <li><a href="https://github.com/wavde/wavde/blob/main/writing/silent-judge-drift.md" target="_blank" rel="noopener">When the judge changes mid-test</a>: human labels drawn at random across the whole test kept PPI++ valid under every drift tested.</li>
-            <li><a href="https://github.com/wavde/causal-inference-playbook/tree/main/case-studies/08-rollout-vs-holdout" target="_blank" rel="noopener">Staggered rollout or fixed holdout?</a> The rollout shipped a fading effect in 100% of replications; a fixed holdout, 4.7%.</li>
-            <li><a href="https://github.com/wavde/experiment-toolkit#generated-creatives-picked-by-a-bandit" target="_blank" rel="noopener">The lift of a creative a bandit picked</a>: quote it only from traffic the bandit never learned from.</li>
-          </ul>
-        </div>
-      </section>
-
-      <!-- 02 ─────────────────────────────────────────────── -->
-      <section class="theme" id="causal" aria-labelledby="causal-h">
-        <div class="theme-head">
-          <p class="theme-num">02</p>
-          <h2 id="causal-h">Experiments &amp; causal inference</h2>
-          <p class="theme-lede">
-            What to reach for when randomization is partial, impossible, or too slow, with the
-            diagnostics that say whether to trust the estimate.
-          </p>
-        </div>
-        <div class="cards">
-
-          <article class="card">
-            <img class="thumb" src="assets/thumb-causal-playbook.svg" width="320" height="200" loading="lazy" decoding="async"
-                 alt="Illustration of synthetic control: a treated unit and its weighted-donor synthetic control track each other until an intervention, after which the treated line rises above." />
-            <div class="card-body">
-              <h3>Causal inference playbook</h3>
-              <p class="meta">Case studies · 8 worked cases, each with a memo</p>
-              <p class="takeaway">
-                CUPED, synthetic control with placebo inference, difference-in-differences including
-                Callaway-Sant'Anna, propensity methods, sequential testing, and switchback designs.
-                Each case states the question, method, result, and limitations.
-              </p>
-              <ul class="card-links">
-                <li><a href="https://github.com/wavde/causal-inference-playbook" target="_blank" rel="noopener">Code<span class="vh">: causal-inference-playbook</span></a></li>
-                <li><a href="https://github.com/wavde/wavde/blob/main/writing/twfe-lies-on-staggered-rollouts.md" target="_blank" rel="noopener">Essay<span class="vh">: when TWFE lies</span></a></li>
-              </ul>
-            </div>
-          </article>
-
-          <article class="card">
-            <img class="thumb" src="assets/thumb-lalonde.svg" width="320" height="200" loading="lazy" decoding="async"
-                 alt="Bar chart of the effect of job training on 1978 earnings: the naive comparison with survey controls is about minus 8,500 dollars; the randomized benchmark is about plus 1,794 dollars. Propensity matching, IPW, and AIPW move the estimate back to a positive, benchmark-sized value." />
-            <div class="card-body">
-              <h3>LaLonde, revisited</h3>
-              <p class="meta">Real data · NSW job-training experiment with CPS controls</p>
-              <p class="takeaway">
-                The classic stress test: swap the randomized controls for survey controls and the
-                naive comparison reads about −$8,500 against an experimental benchmark of about
-                +$1,794. Matching, IPW, and AIPW bring it back to a positive, benchmark-sized
-                estimate, though the exact number depends on the specification.
-              </p>
-              <ul class="card-links">
-                <li><a href="https://github.com/wavde/causal-inference-playbook/tree/main/case-studies/04-propensity-score/lalonde" target="_blank" rel="noopener">Replication<span class="vh">: LaLonde</span></a></li>
-                <li><a href="https://github.com/wavde/wavde/blob/main/writing/what-lalonde-taught-me.md" target="_blank" rel="noopener">Essay<span class="vh">: LaLonde, revisited</span></a></li>
-              </ul>
-            </div>
-          </article>
-
-          <article class="card">
-            <img class="thumb" src="assets/thumb-toolkit.svg" width="320" height="200" loading="lazy" decoding="async"
-                 alt="Terminal: pip install experiment-toolkit, then the sample-size command for an MDE of 0.02 and SD of 1.0 prints a required per-arm sample size of 39,244, and the mde command for 10,000 per arm prints 0.0396." />
-            <div class="card-body">
-              <h3>experiment-toolkit</h3>
-              <p class="meta">Python package · PyPI v0.3.0 · MIT</p>
-              <p class="takeaway">
-                Small, typed, tested utilities: CUPED-aware sample size, mSPRT always-valid
-                p-values, delta-method ratio metrics, staggered DiD, E-values and Rosenbaum bounds,
-                plus the AI-measurement modules above. Key methods cite their source in the docstrings.
-              </p>
-              <ul class="card-links">
-                <li><a href="https://pypi.org/project/experiment-toolkit/" target="_blank" rel="noopener">PyPI<span class="vh">: experiment-toolkit</span></a></li>
-                <li><a href="https://github.com/wavde/experiment-toolkit" target="_blank" rel="noopener">Code<span class="vh">: experiment-toolkit</span></a></li>
-                <li><a href="https://github.com/wavde/wavde/blob/main/writing/finding-and-fixing-msprt-bug.md" target="_blank" rel="noopener">Essay<span class="vh">: finding and fixing an mSPRT bug</span></a></li>
-              </ul>
-            </div>
-          </article>
-
-        </div>
-      </section>
-
-      <!-- 03 ─────────────────────────────────────────────── -->
-      <section class="theme" id="marketing" aria-labelledby="marketing-h">
-        <div class="theme-head">
-          <p class="theme-num">03</p>
-          <h2 id="marketing-h">Marketing measurement</h2>
-          <p class="theme-lede">
-            What platform reports, lift tests, and media mix models can each support, checked on
-            simulations with known truth and on two public randomized datasets.
-          </p>
-        </div>
-        <div class="cards">
-
-          <article class="card">
-            <img class="thumb" src="assets/thumb-ai-mediated.svg" width="320" height="200" loading="lazy" decoding="async"
-                 alt="Bar chart of platform-credited conversions divided by true incremental conversions: 2.50 times under random targeting and 3.43 times when the targeting score is 0.95-correlated with intent. A ghost-ads holdout is unbiased at every targeting sharpness." />
-            <div class="card-body">
-              <h3>When the algorithm runs the campaign</h3>
-              <p class="meta">Simulation · paid-media-playbook · case 06</p>
-              <p class="takeaway">
-                Platform-credited conversions were 2.50x the true incremental conversions under
-                random targeting and 3.43x when targeting tracked intent closely; a ghost-ads holdout
-                stayed unbiased. A lift test prices today's budget, not the next dollar, so budget
-                changes need a two-cell split.
-              </p>
-              <ul class="card-links">
-                <li><a href="https://github.com/wavde/paid-media-playbook/tree/main/case-studies/06-ai-mediated-measurement" target="_blank" rel="noopener">Case study<span class="vh">: AI-mediated measurement</span></a></li>
-                <li><a href="https://github.com/wavde/paid-media-playbook/blob/main/case-studies/06-ai-mediated-measurement/results.md" target="_blank" rel="noopener">Results<span class="vh">: AI-mediated measurement</span></a></li>
-                <li><a href="https://github.com/wavde/wavde/blob/main/writing/ai-mediated-marketing-measurement.md" target="_blank" rel="noopener">Essay<span class="vh">: measuring marketing when the algorithm runs the campaign</span></a></li>
-              </ul>
-            </div>
-          </article>
-
-          <article class="card">
-            <img class="thumb" src="assets/thumb-criteo.svg" width="320" height="200" loading="lazy" decoding="async"
-                 alt="Bar chart of credited divided by incremental visits on Criteo: 4.71 times when targeting everyone, 5.90 times for the top 20% by propensity, 8.58 times for the top 5% by propensity, and 3.94 times for the top 5% by an uplift model." />
-            <div class="card-body">
-              <h3>Propensity vs uplift targeting</h3>
-              <p class="meta">Public randomized data (Criteo) · paid-media-playbook · case 07</p>
-              <p class="takeaway">
-                On 7.0 million held-out users from randomized tests, platform-credited visits were
-                4.71x the incremental visits when everyone was targeted and 8.58x for the top 5% by
-                propensity. An uplift model beat propensity targeting only at tight budgets on the
-                common outcome.
-              </p>
-              <ul class="card-links">
-                <li><a href="https://github.com/wavde/paid-media-playbook/tree/main/case-studies/07-criteo-uplift" target="_blank" rel="noopener">Case study<span class="vh">: Criteo uplift</span></a></li>
-                <li><a href="https://github.com/wavde/paid-media-playbook/blob/main/case-studies/07-criteo-uplift/results.md" target="_blank" rel="noopener">Results<span class="vh">: Criteo uplift</span></a></li>
-                <li><a href="https://github.com/wavde/wavde/blob/main/writing/propensity-vs-uplift-targeting-criteo.md" target="_blank" rel="noopener">Essay<span class="vh">: the targeting model already knows who would convert</span></a></li>
-              </ul>
-            </div>
-          </article>
-
-          <article class="card">
-            <img class="thumb" src="assets/thumb-hillstrom.svg" width="320" height="200" loading="lazy" decoding="async"
-                 alt="Bar chart of the share of incremental visits reached by the top 20% of customers: 72.2% by propensity on Criteo display, 25.9% by propensity and 27.8% by an uplift model on the Hillstrom e-mail test, and 20% for random targeting." />
-            <div class="card-body">
-              <h3>Did it replicate?</h3>
-              <p class="meta">Public randomized data (Hillstrom) · paid-media-playbook · case 08</p>
-              <p class="takeaway">
-                On a retailer's e-mail test, the top 20% by propensity reached 25.9% of incremental
-                visits, against 72.2% on Criteo and 20% for random targeting. Credit inflation
-                replicated; the concentration of uplift in high-propensity users did not.
-              </p>
-              <ul class="card-links">
-                <li><a href="https://github.com/wavde/paid-media-playbook/tree/main/case-studies/08-hillstrom-email-uplift" target="_blank" rel="noopener">Case study<span class="vh">: Hillstrom replication</span></a></li>
-                <li><a href="https://github.com/wavde/paid-media-playbook/blob/main/case-studies/08-hillstrom-email-uplift/results.md" target="_blank" rel="noopener">Results<span class="vh">: Hillstrom replication</span></a></li>
-                <li><a href="https://github.com/wavde/wavde/blob/main/writing/uplift-targeting-replication-hillstrom.md" target="_blank" rel="noopener">Essay<span class="vh">: it didn't replicate</span></a></li>
-              </ul>
-            </div>
-          </article>
-
-        </div>
-        <div class="more">
-          <h3 id="mkt-more">More on marketing measurement</h3>
-          <ul aria-labelledby="mkt-more">
-            <li><a href="https://github.com/wavde/paid-media-playbook" target="_blank" rel="noopener">Paid-media playbook</a>: geo lift, attribution, conversion-lift tests, media mix modeling, and web attribution, each with a decision memo. Start with <a href="https://github.com/wavde/paid-media-playbook/tree/main/case-studies/00-method-selection" target="_blank" rel="noopener">which method when</a>.</li>
-          </ul>
-        </div>
-      </section>
-
-      <!-- 04 ─────────────────────────────────────────────── -->
-      <section class="theme" id="forecasting" aria-labelledby="forecasting-h">
-        <div class="theme-head">
-          <p class="theme-num">04</p>
-          <h2 id="forecasting-h">Forecasting</h2>
-          <p class="theme-lede">
-            Forecasts scored against an explicit baseline on a leakage-free rolling-origin
-            backtest, including when the fancier model loses.
-          </p>
-        </div>
-        <div class="cards">
-
-          <article class="card">
-            <img class="thumb photo" src="assets/demand-forecasting/backtest.png" loading="lazy" decoding="async"
-                 alt="Backtested MASE by model, with the MASE = 1 naive line: SARIMA lowest, then ETS, seasonal-naive, and LightGBM." />
-            <div class="card-body">
-              <h3>Daily demand forecasting</h3>
-              <p class="meta">Public data · UCI Online Retail II · 739 days</p>
-              <p class="takeaway">
-                On a 6-fold rolling-origin backtest, SARIMA reached MASE 0.74, 18.5% lower error
-                than a seasonal-naive baseline and lower on every metric. LightGBM didn't beat the
-                classical models on this single series, and the write-up says so.
-              </p>
-              <ul class="card-links">
-                <li><a href="demand-forecasting.html">Write-up<span class="vh">: demand forecasting</span></a></li>
-                <li><a href="https://github.com/wavde/demand-forecasting" target="_blank" rel="noopener">Code<span class="vh">: demand-forecasting</span></a></li>
-                <li><a href="https://github.com/wavde/wavde/blob/main/writing/when-boosting-loses-to-sarima.md" target="_blank" rel="noopener">Essay<span class="vh">: when boosting loses to SARIMA</span></a></li>
-              </ul>
-            </div>
-          </article>
-
-          <article class="card">
-            <img class="thumb" src="assets/thumb-pretrained.svg" width="320" height="200" loading="lazy" decoding="async"
-                 alt="Bar chart of UK MASE, lower is better: with full history SARIMA 0.741 and zero-shot Chronos-Bolt 0.784; with only the last 56 days SARIMA 0.850 and Chronos-Bolt 0.729." />
-            <div class="card-body">
-              <h3>Pretrained forecaster vs SARIMA</h3>
-              <p class="meta">Public data · demand-forecasting · Chronos-Bolt, zero-shot</p>
-              <p class="takeaway">
-                On the same backtest, zero-shot Chronos-Bolt didn't beat SARIMA with full history
-                (UK MASE 0.784 vs 0.741). With only the last 56 days of history it did, 0.729 vs
-                0.850. Six folds can't separate differences of a few percent.
-              </p>
-              <ul class="card-links">
-                <li><a href="https://github.com/wavde/demand-forecasting/blob/main/docs/pretrained_results.md" target="_blank" rel="noopener">Results<span class="vh">: pretrained forecaster vs SARIMA</span></a></li>
-                <li><a href="https://github.com/wavde/demand-forecasting#pretrained-forecaster-vs-sarima" target="_blank" rel="noopener">Code<span class="vh">: pretrained forecaster vs SARIMA</span></a></li>
-                <li><a href="https://github.com/wavde/wavde/blob/main/writing/pretrained-forecasters-vs-sarima.md" target="_blank" rel="noopener">Essay<span class="vh">: pretrained forecasters vs SARIMA</span></a></li>
-              </ul>
-            </div>
-          </article>
-
-        </div>
-      </section>
-
-      <!-- 05 ─────────────────────────────────────────────── -->
-      <section class="theme" id="product" aria-labelledby="product-h">
-        <div class="theme-head">
-          <p class="theme-num">05</p>
-          <h2 id="product-h">Product analytics</h2>
-          <p class="theme-lede">
-            The SQL-first work behind product decisions: define the metric, write the query, read
-            the cohort, write the memo.
-          </p>
-        </div>
-        <div class="cards">
-
-          <article class="card">
-            <img class="thumb" src="assets/thumb-product-analytics.svg" width="320" height="200" loading="lazy" decoding="async"
-                 alt="Illustration of a weekly cohort retention table: six cohorts, with cells fading as fewer users stay active in later weeks." />
-            <div class="card-body">
-              <h3>Product analytics deep dive</h3>
-              <p class="meta">Case studies · SQL tested on DuckDB · simulated data</p>
-              <p class="takeaway">
-                Funnel and cohort retention, engagement segmentation with RFM and k-means, and a
-                north-star metric memo that weighs each candidate's tradeoffs and gaming risk.
-              </p>
-              <ul class="card-links">
-                <li><a href="https://github.com/wavde/product-analytics-deepdive" target="_blank" rel="noopener">Code<span class="vh">: product-analytics-deepdive</span></a></li>
-                <li><a href="https://github.com/wavde/wavde/blob/main/writing/picking-a-north-star-metric.md" target="_blank" rel="noopener">Essay<span class="vh">: picking a north-star metric</span></a></li>
-              </ul>
-            </div>
-          </article>
-
-          <article class="card">
-            <img class="thumb" src="assets/thumb-ai-analyst.svg" width="320" height="200" loading="lazy" decoding="async"
-                 alt="Bar chart of an AI analyst's correct answers out of 40: 13 with no context, 15 with the schema catalog only, and 40 with the full context pack. 19 of the 27 no-context misses were the right answer computed in UTC instead of Pacific time." />
-            <div class="card-body">
-              <h3>Which context stops an AI analyst giving wrong numbers?</h3>
-              <p class="meta">Evaluation · product-analytics-deepdive · case 04 · one model, 160 graded answers</p>
-              <p class="takeaway">
-                With the full context pack the model answered 40 of 40 questions correctly; with no
-                context, 13. It found traps like duplicate events on its own; 19 of its 27 misses
-                were the right answer computed in UTC instead of the business's Pacific time. Write
-                down conventions, not traps.
-              </p>
-              <ul class="card-links">
-                <li><a href="https://github.com/wavde/product-analytics-deepdive/tree/main/case-studies/04-ai-analyst-reliability" target="_blank" rel="noopener">Case study<span class="vh">: AI analyst reliability</span></a></li>
-                <li><a href="https://github.com/wavde/product-analytics-deepdive/tree/main/case-studies/04-ai-analyst-reliability/results" target="_blank" rel="noopener">Results<span class="vh">: AI analyst reliability</span></a></li>
-              </ul>
-            </div>
-          </article>
-
-          <article class="card">
-            <img class="thumb" src="assets/thumb-sql.svg" width="320" height="200" loading="lazy" decoding="async"
-                 alt="A short SQL query that numbers user sessions with a running sum over a window partitioned by user and ordered by event time." />
-            <div class="card-body">
-              <h3>Analytics SQL reference</h3>
-              <p class="meta">Reference · 18 SQL problems with worked solutions</p>
-              <p class="takeaway">
-                Window-function patterns framed as production scenarios: sessionisation, funnels,
-                retention curves, last-touch attribution, streaks, path analysis, and event
-                deduplication, with notes on pitfalls and dialect differences.
-              </p>
-              <ul class="card-links">
-                <li><a href="https://github.com/wavde/analytics-sandbox" target="_blank" rel="noopener">Code<span class="vh">: analytics-sandbox</span></a></li>
-              </ul>
-            </div>
-          </article>
-
-        </div>
-      </section>
-
-    </div>
-
-    <!-- 06 ─────────────────────────────────────────────── -->
-    <section class="theme" id="writing" aria-labelledby="writing-h">
-      <div class="theme-head">
-        <p class="theme-num">06</p>
-        <h2 id="writing-h">Writing</h2>
-        <p class="theme-lede">
-          Short essays on the methods behind the projects. Start with
-          <a href="https://github.com/wavde/wavde/blob/main/writing/which-number-supports-which-decision.md" target="_blank" rel="noopener">Which number supports which decision</a>.
-        </p>
-      </div>
 
       <div class="essay-groups">
-        <div>
-          <h3 id="w-ai">Measuring AI features</h3>
-          <ul class="essays" aria-labelledby="w-ai">
+        <details>
+          <summary>Measuring AI features <span class="count">11<span class="vh"> essays</span></span></summary>
+          <ul class="essays">
             <li><a href="https://github.com/wavde/wavde/blob/main/writing/which-number-supports-which-decision.md" target="_blank" rel="noopener">Which number supports which decision: measuring AI features</a></li>
             <li><a href="https://github.com/wavde/wavde/blob/main/writing/classic-case-studies-reread-2026.md" target="_blank" rel="noopener">Five classic data science case studies, re-read in 2026</a></li>
             <li><a href="https://github.com/wavde/wavde/blob/main/writing/llm-judge-noise-in-ab-tests.md" target="_blank" rel="noopener">LLM-as-judge is a noisy metric: what it does to A/B power and bias</a></li>
@@ -516,10 +338,10 @@
             <li><a href="https://github.com/wavde/wavde/blob/main/writing/opt-in-ai-adoption-observational-bias.md" target="_blank" rel="noopener">Opt-in AI features: when an observational impact estimate is usable</a></li>
             <li><a href="https://github.com/wavde/wavde/blob/main/writing/staggered-rollout-vs-holdout.md" target="_blank" rel="noopener">A staggered rollout can't see novelty: holdout vs rollout for opt-in AI features</a></li>
           </ul>
-        </div>
-        <div>
-          <h3 id="w-mkt">Marketing measurement and targeting</h3>
-          <ul class="essays" aria-labelledby="w-mkt">
+        </details>
+        <details>
+          <summary>Marketing measurement and targeting <span class="count">6<span class="vh"> essays</span></span></summary>
+          <ul class="essays">
             <li><a href="https://github.com/wavde/wavde/blob/main/writing/ai-mediated-marketing-measurement.md" target="_blank" rel="noopener">Measuring marketing when the algorithm runs the campaign</a></li>
             <li><a href="https://github.com/wavde/wavde/blob/main/writing/propensity-vs-uplift-targeting-criteo.md" target="_blank" rel="noopener">The targeting model already knows who would convert</a></li>
             <li><a href="https://github.com/wavde/wavde/blob/main/writing/uplift-targeting-replication-hillstrom.md" target="_blank" rel="noopener">It didn't replicate: propensity vs uplift targeting on a second randomized dataset</a></li>
@@ -527,10 +349,10 @@
             <li><a href="https://github.com/wavde/wavde/blob/main/writing/geo-holdouts-as-paid-media-ab.md" target="_blank" rel="noopener">Geo holdouts as paid-media A/B</a></li>
             <li><a href="https://github.com/wavde/wavde/blob/main/writing/last-touch-under-credits-upper-funnel.md" target="_blank" rel="noopener">Last-touch attribution systematically under-credits upper funnel</a></li>
           </ul>
-        </div>
-        <div>
-          <h3 id="w-causal">Experimentation and causal inference</h3>
-          <ul class="essays" aria-labelledby="w-causal">
+        </details>
+        <details>
+          <summary>Experimentation and causal inference <span class="count">6<span class="vh"> essays</span></span></summary>
+          <ul class="essays">
             <li><a href="https://github.com/wavde/wavde/blob/main/writing/cuped-inside-sequential-testing.md" target="_blank" rel="noopener">CUPED inside sequential testing: two variance reductions that compound</a></li>
             <li><a href="https://github.com/wavde/wavde/blob/main/writing/finding-and-fixing-msprt-bug.md" target="_blank" rel="noopener">Finding (and fixing) a 17% Type-I error bug in an mSPRT implementation</a></li>
             <li><a href="https://github.com/wavde/wavde/blob/main/writing/twfe-lies-on-staggered-rollouts.md" target="_blank" rel="noopener">When TWFE lies: staggered rollouts and what Callaway-Sant'Anna buys you</a></li>
@@ -538,78 +360,44 @@
             <li><a href="https://github.com/wavde/wavde/blob/main/writing/e-values-for-observational-memos.md" target="_blank" rel="noopener">E-values: a one-number sensitivity check for observational memos</a></li>
             <li><a href="https://github.com/wavde/wavde/blob/main/writing/picking-a-north-star-metric.md" target="_blank" rel="noopener">Picking a north-star metric when every candidate has a tradeoff</a></li>
           </ul>
-        </div>
-        <div>
-          <h3 id="w-fc">Forecasting</h3>
-          <ul class="essays" aria-labelledby="w-fc">
+        </details>
+        <details>
+          <summary>Forecasting <span class="count">2<span class="vh"> essays</span></span></summary>
+          <ul class="essays">
             <li><a href="https://github.com/wavde/wavde/blob/main/writing/pretrained-forecasters-vs-sarima.md" target="_blank" rel="noopener">Pretrained forecasters vs SARIMA: when zero-shot wins, and when it doesn't</a></li>
             <li><a href="https://github.com/wavde/wavde/blob/main/writing/when-boosting-loses-to-sarima.md" target="_blank" rel="noopener">When boosting loses to SARIMA: baselines, MASE, and honest backtests</a></li>
           </ul>
-        </div>
+        </details>
       </div>
-      <p class="essays-more"><a href="https://github.com/wavde/wavde/tree/main/writing" target="_blank" rel="noopener">All essays on GitHub&nbsp;→</a></p>
     </section>
 
-    <!-- 07 ─────────────────────────────────────────────── -->
-    <section class="theme" id="fun" aria-labelledby="fun-h">
-      <div class="theme-head">
-        <p class="theme-num">07</p>
+    <section class="block" id="fun" aria-labelledby="fun-h">
+      <div class="block-head">
         <h2 id="fun-h">For fun</h2>
-        <p class="theme-lede">
-          Small browser toys in plain HTML, CSS, and JavaScript. No frameworks, no build step.
-        </p>
       </div>
-      <div class="cards">
-
-        <article class="card">
-          <img class="thumb" src="assets/thumb-games.svg" width="320" height="200" loading="lazy" decoding="async"
-               alt="A five-by-five puzzle grid with some cells lit amber, in a retro-terminal style." />
-          <div class="card-body">
-            <h3>Browser games</h3>
-            <p class="meta">25 games · vanilla HTML, CSS, and JavaScript</p>
-            <p class="takeaway">
-              Classics with alpha-beta AIs, and logic puzzles whose boards are generated in the
-              browser and checked for a unique solution, with a shared daily puzzle.
-            </p>
-            <ul class="card-links">
-              <li><a href="https://wavde.github.io/games/">Play<span class="vh">: browser games</span></a></li>
-              <li><a href="https://github.com/wavde/games" target="_blank" rel="noopener">Code<span class="vh">: browser games</span></a></li>
-            </ul>
-          </div>
-        </article>
-
-        <article class="card">
-          <img class="thumb" src="assets/thumb-curiosity.svg" width="320" height="200" loading="lazy" decoding="async"
-               alt="The triangle pattern drawn by the rule 90 cellular automaton from a single live cell over 16 steps." />
-          <div class="card-body">
-            <h3>Curiosity Lab</h3>
-            <p class="meta">3 experiments · single-file toys, still being play-tested</p>
-            <p class="takeaway">
-              Guess a hidden cellular-automaton rule in as few probes as you can, seed a rumor in a
-              network where the most-connected people are often a trap, or write a
-              prisoner's-dilemma strategy and watch noise reshuffle the rankings.
-            </p>
-            <ul class="card-links">
-              <li><a href="https://wavde.github.io/curiosity-lab/guess-the-rule/">Guess the Rule</a></li>
-              <li><a href="https://wavde.github.io/curiosity-lab/rumor-garden/">Rumor Garden</a></li>
-              <li><a href="https://wavde.github.io/curiosity-lab/noisy-dilemma/">Noisy Dilemma</a></li>
-              <li><a href="https://github.com/wavde/curiosity-lab" target="_blank" rel="noopener">Code<span class="vh">: Curiosity Lab</span></a></li>
-            </ul>
-          </div>
-        </article>
-
-      </div>
+      <ul class="rows">
+        <li>
+          <a class="row-title" href="https://wavde.github.io/games/">Browser games</a>
+          <p>Classic games with alpha-beta AIs, and logic puzzles generated in the browser and checked for a unique solution, with a shared daily puzzle. Plain HTML, CSS, and JavaScript.</p>
+          <p class="row-links"><a href="https://github.com/wavde/games" target="_blank" rel="noopener">Code<span class="vh">: browser games</span></a></p>
+        </li>
+        <li>
+          <a class="row-title" href="https://github.com/wavde/curiosity-lab" target="_blank" rel="noopener">Curiosity Lab</a>
+          <p>Three single-file toys, still being play-tested: guess a hidden cellular-automaton rule, seed a rumor in a network, or watch noise reshuffle a prisoner's-dilemma tournament.</p>
+          <p class="row-links"><a href="https://wavde.github.io/curiosity-lab/guess-the-rule/">Guess the Rule</a><a href="https://wavde.github.io/curiosity-lab/rumor-garden/">Rumor Garden</a><a href="https://wavde.github.io/curiosity-lab/noisy-dilemma/">Noisy Dilemma</a></p>
+        </li>
+      </ul>
     </section>
 
-    <section class="theme last" id="contact" aria-labelledby="contact-h">
-      <div class="theme-head">
+    <section class="block last" id="contact" aria-labelledby="contact-h">
+      <div class="block-head">
         <h2 id="contact-h">Contact</h2>
-        <p class="theme-lede">The projects above are the fastest way in. Open an issue and I'll see it.</p>
       </div>
-      <ul class="links">
+      <p class="block-lede">The projects above are the fastest way in. Open an issue and I'll see it.</p>
+      <ul class="profile-links">
+        <li><a href="https://github.com/wavde/wavde/issues/new" target="_blank" rel="noopener">Open an issue</a></li>
         <li><a href="https://github.com/wavde" target="_blank" rel="noopener">GitHub · @wavde</a></li>
         <li><a href="https://pypi.org/project/experiment-toolkit/" target="_blank" rel="noopener">PyPI · experiment-toolkit</a></li>
-        <li><a href="https://github.com/wavde/wavde/issues/new" target="_blank" rel="noopener">Open an issue</a></li>
       </ul>
     </section>
 

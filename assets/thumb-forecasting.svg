@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" width="320" height="200">
+<style>
+.bg{fill:#fbfaf7}.ink{fill:#1c1b19}.mute{fill:#615c55}.a{fill:#0a6b62}.b{fill:#b93d0b}.c{fill:#8f8a81}
+.as{stroke:#0a6b62}.bs{stroke:#b93d0b}.grid{stroke:#e2ded5}.ref{stroke:#1c1b19}
+text{font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:13px}
+.cap{font-size:14.5px;font-weight:650}.val{font-weight:700;font-size:13.5px}.tick{font-size:12.5px}
+@media (prefers-color-scheme:dark){.bg{fill:#181715}.ink{fill:#eeebe4}.mute{fill:#a39e95}.a{fill:#5ccfbf}.b{fill:#f08c5a}.c{fill:#6b675f}.as{stroke:#5ccfbf}.bs{stroke:#f08c5a}.grid{stroke:#2e2c28}.ref{stroke:#eeebe4}}
+</style>
+<rect class="bg" width="320" height="200"/>
+<text class="cap ink" x="16" y="22">Backtest error, MASE (lower is better)</text>
+<text class="mute" x="16" y="47">SARIMA</text>
+<rect class="a" x="16" y="53" width="168.8" height="13" rx="2"/>
+<text class="val ink" x="190.8" y="64.5">0.741</text>
+<text class="mute" x="16" y="87">ETS</text>
+<rect class="c" x="16" y="93" width="176.0" height="13" rx="2"/>
+<text class="val ink" x="198.0" y="104.5">0.773</text>
+<text class="mute" x="16" y="127">Seasonal-naive baseline</text>
+<rect class="b" x="16" y="133" width="207.2" height="13" rx="2"/>
+<text class="val ink" x="229.2" y="144.5">0.910</text>
+<text class="mute" x="16" y="167">LightGBM</text>
+<rect class="c" x="16" y="173" width="220.0" height="13" rx="2"/>
+<text class="val ink" x="242.0" y="184.5">0.966</text>
+</svg>

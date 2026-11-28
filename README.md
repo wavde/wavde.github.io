@@ -7,17 +7,29 @@ Plain HTML + CSS, no build step, no frameworks or external scripts. Edit
 
 ## Layout
 
-- `index.html`: the home page. Work is grouped into themed sections; each card
-  has a thumbnail, a one-line context (data source, repo, case number), a
-  takeaway whose numbers are quoted from that repo's README or results page, and
-  links to the code, results and essay.
+- `index.html`: the home page, mobile-first. In order: a short intro (name,
+  role, two-sentence bio, profile links), one pull quote, **Selected work** (six
+  cards), **More work** (every other project as a compact row, grouped by theme
+  under the `#ai`, `#causal`, `#marketing`, `#forecasting` and `#product`
+  anchors), **Writing** (three picks, then every essay in collapsible groups),
+  **For fun** and **Contact**. Each card has one chart, a one-line context, a
+  one-sentence takeaway whose numbers are quoted from that repo's README or
+  results page, and links to the results, code and essay.
+- `styles.css`: shared by both pages. System fonts only (sans for headings and
+  links, serif for prose, small mono caps for metadata); light and dark follow
+  `prefers-color-scheme`. Links and buttons keep a 44px touch target.
 - `demand-forecasting.html`: the long-form forecasting write-up.
 - `assets/thumb-*.svg`: original thumbnails. Bar and line charts plot only
   numbers published in the linked repo; the rest are labelled illustrations.
-  They follow `prefers-color-scheme` on their own.
+  They follow `prefers-color-scheme` on their own. The six on the home page use
+  13px+ type so they stay legible on a phone; the others are older and unused.
 - `assets/demand-forecasting/`: figures copied from
   [wavde/demand-forecasting](https://github.com/wavde/demand-forecasting).
 - `robots.txt`, `sitemap.xml`: update the URLs here if the domain changes.
+
+To add a headshot, save a square image as `assets/headshot.jpg` and replace the
+`<div class="avatar">` monogram in `index.html` with the `<img>` line in the
+comment above it.
 
 `/games/` and `/curiosity-lab/` are served by the
 [games](https://github.com/wavde/games) and
