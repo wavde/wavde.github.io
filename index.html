@@ -81,14 +81,19 @@
     <section class="intro" id="top" aria-labelledby="name-h">
       <h1 id="name-h">Tejas Wavde</h1>
       <p class="tagline">Measurement, experimentation, and causal inference for product.</p>
+      <figure class="pov">
+        <blockquote cite="https://github.com/wavde/wavde/blob/main/writing/which-number-supports-which-decision.md">
+          <p class="pov-lead">When someone shows you a number about an AI feature, ask two questions before acting on it: what was randomized, and who labeled the outcome?</p>
+          <p>A number supports a decision only if the randomization sits at the decision being made and the outcome is anchored to human judgment by a random sample. Otherwise it's a screen: useful for deciding what to test, not for deciding what to ship.</p>
+        </blockquote>
+        <figcaption>From <a href="https://github.com/wavde/wavde/blob/main/writing/which-number-supports-which-decision.md" target="_blank" rel="noopener">Which number supports which decision</a></figcaption>
+      </figure>
       <p class="bio">
-        Case studies, the
+        The work below is the evidence behind that rule: case studies, the
         <a href="https://pypi.org/project/experiment-toolkit/" target="_blank" rel="noopener"><code>experiment-toolkit</code></a>
-        Python package, and short essays on telling what a product change actually did:
-        A/B tests and the quasi-experiments behind them, paid-media measurement, forecasting,
-        and measuring the AI features products now ship. Most projects check the method against
-        a known answer on simulated data or a randomized benchmark on public data, and end with
-        a memo or a decision rule.
+        Python package, and essays on A/B tests and quasi-experiments, AI features, paid-media
+        measurement, and forecasting. Most projects check the method against a known answer on
+        simulated data or a randomized benchmark on public data, and end with a decision rule.
       </p>
       <nav aria-label="Themes">
         <ul class="themes">
@@ -101,6 +106,24 @@
           <li><a href="#fun"><span class="n">07</span>For fun</a></li>
         </ul>
       </nav>
+    </section>
+
+    <section class="start" id="start" aria-labelledby="start-h">
+      <h2 id="start-h">Start here</h2>
+      <ul class="start-list">
+        <li>
+          <a href="https://github.com/wavde/wavde/blob/main/writing/which-number-supports-which-decision.md" target="_blank" rel="noopener">Which number supports which decision: measuring AI features</a>
+          <p>Twelve decisions about AI features, the number teams are usually shown for each, and the number that actually supports it.</p>
+        </li>
+        <li>
+          <a href="https://github.com/wavde/wavde/blob/main/writing/offline-evals-vs-online-ab.md" target="_blank" rel="noopener">An offline eval win is evidence about the eval set</a>
+          <p>A raw offline eval win shipped a change that hurt live traffic in 100% of replications. Use offline evals to choose what to test, and an online A/B to ship.</p>
+        </li>
+        <li>
+          <a href="https://github.com/wavde/wavde/blob/main/writing/uplift-targeting-replication-hillstrom.md" target="_blank" rel="noopener">It didn't replicate: propensity vs uplift targeting on a second randomized dataset</a>
+          <p>The top 20% by propensity held 72.2% of incremental visits on Criteo and 25.9% on a retailer's e-mail test, so the earlier rule was revised.</p>
+        </li>
+      </ul>
     </section>
 
     <div id="work">
@@ -139,25 +162,6 @@
           </article>
 
           <article class="card">
-            <img class="thumb" src="assets/thumb-ppi-labels.svg" width="320" height="200" loading="lazy" decoding="async"
-                 alt="Bar chart of human labels per arm needed for 80% power: 4,126 with human labels only; with PPI++, 982 if the judge is 95% accurate, 2,397 at 85%, and 3,610 at 70%." />
-            <div class="card-body">
-              <h3>How many human labels a judged metric needs</h3>
-              <p class="meta">Analytic + simulation · experiment-toolkit · llm_judge, ppi_covariates</p>
-              <p class="takeaway">
-                With a judge that is 95% accurate, PPI++ reaches 80% power with 982 human labels
-                per arm instead of 4,126, a 76% saving. A pre-treatment covariate stacks on top,
-                but it helps most when the judge is weak and little when the judge is strong.
-              </p>
-              <ul class="card-links">
-                <li><a href="https://github.com/wavde/experiment-toolkit/blob/main/docs/llm_judge_results.md#4-human-labels-needed-for-80-power-20000-judged-units-per-arm" target="_blank" rel="noopener">Label math<span class="vh">: human labels needed for 80% power</span></a></li>
-                <li><a href="https://github.com/wavde/experiment-toolkit/blob/main/docs/ppi_covariates_results.md" target="_blank" rel="noopener">Covariate results<span class="vh">: PPI++ with a pre-treatment covariate</span></a></li>
-                <li><a href="https://github.com/wavde/wavde/blob/main/writing/ppi-with-covariates-label-budget.md" target="_blank" rel="noopener">Essay<span class="vh">: a covariate stacks on the judge</span></a></li>
-              </ul>
-            </div>
-          </article>
-
-          <article class="card">
             <img class="thumb" src="assets/thumb-offline-online.svg" width="320" height="200" loading="lazy" decoding="async"
                  alt="Bar chart of how often each readout ships a change that hurts live traffic: offline judge on the eval-set mix 100%, reweighted to traffic 0%, judge plus human labels reweighted 1%, online A/B 0%." />
             <div class="card-body">
@@ -173,47 +177,6 @@
                 <li><a href="https://github.com/wavde/experiment-toolkit#offline-evals-vs-online-ab" target="_blank" rel="noopener">Code<span class="vh">: offline evals vs online A/B</span></a></li>
                 <li><a href="https://github.com/wavde/experiment-toolkit/blob/main/docs/offline_online_results.md" target="_blank" rel="noopener">Results<span class="vh">: offline evals vs online A/B</span></a></li>
                 <li><a href="https://github.com/wavde/wavde/blob/main/writing/offline-evals-vs-online-ab.md" target="_blank" rel="noopener">Essay<span class="vh">: an offline eval win is evidence about the eval set</span></a></li>
-              </ul>
-            </div>
-          </article>
-
-          <article class="card">
-            <img class="thumb" src="assets/thumb-judge-drift.svg" width="320" height="200" loading="lazy" decoding="async"
-                 alt="Illustration: partway through a test the judge silently becomes more lenient on treatment. Launch-week human labels all sit before the change; labels drawn at random are spread across the whole test." />
-            <div class="card-body">
-              <h3>When the judge changes mid-test</h3>
-              <p class="meta">Simulation · experiment-toolkit · judge_drift</p>
-              <p class="takeaway">
-                A judge that is upgraded, or changes silently under the same model name, biases the
-                readout when it shifts one arm more than the other, and so does PPI++ fed only
-                launch-week labels. Human labels drawn at random across the whole test kept PPI++
-                valid under every drift tested, without knowing when the judge changed.
-              </p>
-              <ul class="card-links">
-                <li><a href="https://github.com/wavde/experiment-toolkit/blob/main/docs/judge_drift_results.md" target="_blank" rel="noopener">Results<span class="vh">: judge upgraded mid-test</span></a></li>
-                <li><a href="https://github.com/wavde/experiment-toolkit/blob/main/docs/silent_drift_results.md" target="_blank" rel="noopener">Silent-drift results</a></li>
-                <li><a href="https://github.com/wavde/wavde/blob/main/writing/judge-drift-mid-test.md" target="_blank" rel="noopener">Essay<span class="vh">: upgrading the judge mid-test</span></a></li>
-                <li><a href="https://github.com/wavde/wavde/blob/main/writing/silent-judge-drift.md" target="_blank" rel="noopener">Essay: silent drift</a></li>
-              </ul>
-            </div>
-          </article>
-
-          <article class="card">
-            <img class="thumb" src="assets/thumb-bandit.svg" width="320" height="200" loading="lazy" decoding="async"
-                 alt="Bar chart of the lift of a bandit's leading creative when variant lifts are spread around zero: true lift +5.7%, IPS estimate on the same log +7.7%, raw dashboard lift +16.3%." />
-            <div class="card-body">
-              <h3>The lift of a creative a bandit picked</h3>
-              <p class="meta">Simulation · experiment-toolkit · bandit_eval</p>
-              <p class="takeaway">
-                With click rates drifting and no variant better than control, the leader's raw lift
-                averaged +12.6% and every replication claimed a win. Off-policy estimates fix the
-                drift but not the winner's curse, so quote lift only from traffic the bandit never
-                learned from: a reserved slice or a confirmation A/B.
-              </p>
-              <ul class="card-links">
-                <li><a href="https://github.com/wavde/experiment-toolkit#generated-creatives-picked-by-a-bandit" target="_blank" rel="noopener">Code<span class="vh">: bandit-picked creatives</span></a></li>
-                <li><a href="https://github.com/wavde/experiment-toolkit/blob/main/docs/bandit_eval_results.md" target="_blank" rel="noopener">Results<span class="vh">: bandit-picked creatives</span></a></li>
-                <li><a href="https://github.com/wavde/wavde/blob/main/writing/classic-case-studies-reread-2026.md" target="_blank" rel="noopener">Essay<span class="vh">: classic case studies, re-read in 2026</span></a></li>
               </ul>
             </div>
           </article>
@@ -239,25 +202,16 @@
             </div>
           </article>
 
-          <article class="card">
-            <img class="thumb" src="assets/thumb-rollout.svg" width="320" height="200" loading="lazy" decoding="async"
-                 alt="Bar chart of ship rates at the same 10% cost: a fading effect ships 100% of the time under a staggered rollout and 4.7% under a fixed holdout; a lasting effect ships 90.9% under a fixed holdout and 63.1% under the hybrid design." />
-            <div class="card-body">
-              <h3>Staggered rollout or fixed holdout?</h3>
-              <p class="meta">Simulation · causal-inference-playbook · case 08</p>
-              <p class="takeaway">
-                At the same 10% cost, a staggered rollout gives the sharpest short-run read but
-                can't see an effect fade: it shipped a novelty effect in 100% of replications. A
-                fixed holdout shipped it in 4.7% and still shipped a lasting effect 90.9% of the time.
-              </p>
-              <ul class="card-links">
-                <li><a href="https://github.com/wavde/causal-inference-playbook/tree/main/case-studies/08-rollout-vs-holdout" target="_blank" rel="noopener">Case study<span class="vh">: rollout vs holdout</span></a></li>
-                <li><a href="https://github.com/wavde/causal-inference-playbook/blob/main/case-studies/08-rollout-vs-holdout/results.md" target="_blank" rel="noopener">Results<span class="vh">: rollout vs holdout</span></a></li>
-                <li><a href="https://github.com/wavde/wavde/blob/main/writing/staggered-rollout-vs-holdout.md" target="_blank" rel="noopener">Essay<span class="vh">: a staggered rollout can't see novelty</span></a></li>
-              </ul>
-            </div>
-          </article>
-
+        </div>
+        <div class="more">
+          <h3 id="ai-more">More on measuring AI features</h3>
+          <ul aria-labelledby="ai-more">
+            <li><a href="https://github.com/wavde/experiment-toolkit/blob/main/docs/llm_judge_results.md#4-human-labels-needed-for-80-power-20000-judged-units-per-arm" target="_blank" rel="noopener">How many human labels a judged metric needs</a>: with a judge that is 95% accurate, 982 labels per arm instead of 4,126.</li>
+            <li><a href="https://github.com/wavde/wavde/blob/main/writing/real-judge-audit-mt-bench.md" target="_blank" rel="noopener">A real LLM judge favours the winner</a>: GPT-4 audited against expert humans on MT-Bench.</li>
+            <li><a href="https://github.com/wavde/wavde/blob/main/writing/silent-judge-drift.md" target="_blank" rel="noopener">When the judge changes mid-test</a>: human labels drawn at random across the whole test kept PPI++ valid under every drift tested.</li>
+            <li><a href="https://github.com/wavde/causal-inference-playbook/tree/main/case-studies/08-rollout-vs-holdout" target="_blank" rel="noopener">Staggered rollout or fixed holdout?</a> The rollout shipped a fading effect in 100% of replications; a fixed holdout, 4.7%.</li>
+            <li><a href="https://github.com/wavde/experiment-toolkit#generated-creatives-picked-by-a-bandit" target="_blank" rel="noopener">The lift of a creative a bandit picked</a>: quote it only from traffic the bandit never learned from.</li>
+          </ul>
         </div>
       </section>
 
@@ -345,25 +299,6 @@
         <div class="cards">
 
           <article class="card">
-            <img class="thumb" src="assets/thumb-paid-media.svg" width="320" height="200" loading="lazy" decoding="async"
-                 alt="Illustration of a geo experiment: a grid of markets with some marked as test and some as control." />
-            <div class="card-body">
-              <h3>Paid-media playbook</h3>
-              <p class="meta">Case studies · simulators with known ground truth</p>
-              <p class="takeaway">
-                Geo lift with synthetic control, rule-based vs data-driven attribution,
-                conversion-lift tests, media mix modeling with adstock and saturation, and web
-                attribution under cookie loss and iOS ATT, each paired with a decision memo.
-              </p>
-              <ul class="card-links">
-                <li><a href="https://github.com/wavde/paid-media-playbook" target="_blank" rel="noopener">Code<span class="vh">: paid-media-playbook</span></a></li>
-                <li><a href="https://github.com/wavde/paid-media-playbook/tree/main/case-studies/00-method-selection" target="_blank" rel="noopener">Which method when</a></li>
-                <li><a href="https://github.com/wavde/wavde/blob/main/writing/mmm-vs-incrementality.md" target="_blank" rel="noopener">Essay<span class="vh">: MMM vs incrementality</span></a></li>
-              </ul>
-            </div>
-          </article>
-
-          <article class="card">
             <img class="thumb" src="assets/thumb-ai-mediated.svg" width="320" height="200" loading="lazy" decoding="async"
                  alt="Bar chart of platform-credited conversions divided by true incremental conversions: 2.50 times under random targeting and 3.43 times when the targeting score is 0.95-correlated with intent. A ghost-ads holdout is unbiased at every targeting sharpness." />
             <div class="card-body">
@@ -422,6 +357,12 @@
             </div>
           </article>
 
+        </div>
+        <div class="more">
+          <h3 id="mkt-more">More on marketing measurement</h3>
+          <ul aria-labelledby="mkt-more">
+            <li><a href="https://github.com/wavde/paid-media-playbook" target="_blank" rel="noopener">Paid-media playbook</a>: geo lift, attribution, conversion-lift tests, media mix modeling, and web attribution, each with a decision memo. Start with <a href="https://github.com/wavde/paid-media-playbook/tree/main/case-studies/00-method-selection" target="_blank" rel="noopener">which method when</a>.</li>
+          </ul>
         </div>
       </section>
 
@@ -566,6 +507,7 @@
             <li><a href="https://github.com/wavde/wavde/blob/main/writing/which-number-supports-which-decision.md" target="_blank" rel="noopener">Which number supports which decision: measuring AI features</a></li>
             <li><a href="https://github.com/wavde/wavde/blob/main/writing/classic-case-studies-reread-2026.md" target="_blank" rel="noopener">Five classic data science case studies, re-read in 2026</a></li>
             <li><a href="https://github.com/wavde/wavde/blob/main/writing/llm-judge-noise-in-ab-tests.md" target="_blank" rel="noopener">LLM-as-judge is a noisy metric: what it does to A/B power and bias</a></li>
+            <li><a href="https://github.com/wavde/wavde/blob/main/writing/real-judge-audit-mt-bench.md" target="_blank" rel="noopener">A real LLM judge favours the winner: auditing GPT-4 against expert humans</a></li>
             <li><a href="https://github.com/wavde/wavde/blob/main/writing/ppi-with-covariates-label-budget.md" target="_blank" rel="noopener">A covariate stacks on the judge, but a better judge beats both</a></li>
             <li><a href="https://github.com/wavde/wavde/blob/main/writing/judge-drift-mid-test.md" target="_blank" rel="noopener">Upgrading the judge mid-test is safe only if your labels know about it</a></li>
             <li><a href="https://github.com/wavde/wavde/blob/main/writing/silent-judge-drift.md" target="_blank" rel="noopener">When the judge drifts silently, random labels protect the readout</a></li>
