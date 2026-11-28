@@ -106,7 +106,7 @@
       <p>
         The target is total daily units sold by a UK online retailer
         (<a href="https://archive.ics.uci.edu/dataset/502/online+retail+ii" target="_blank" rel="noopener">UCI Online Retail II</a>,
-        739 days). The benchmark is a seasonal-naive forecast — last week's value,
+        739 days). The benchmark is a seasonal-naive forecast: last week's value,
         repeated. A SARIMA model beats it on <em>every</em> metric, not just the
         one that flatters it:
       </p>
@@ -140,8 +140,8 @@
         modelling:
       </p>
       <ul>
-        <li><strong>A hard weekly cycle.</strong> Saturday is a structural zero —
-          the retailer doesn't process orders that day. I treat "closed on
+        <li><strong>A hard weekly cycle.</strong> Saturday is a structural zero.
+          The retailer doesn't process orders that day. I treat "closed on
           Saturday" as a business rule and force those forecasts to zero. The
           seasonal-naive baseline already gets this from the prior week, so applying
           the same rule to every model keeps the comparison honest.</li>
@@ -167,15 +167,15 @@
         Every model is scored with <strong>rolling-origin cross-validation</strong>:
         six consecutive 28-day windows, each model trained only on the data before
         its window. No shuffling, no peeking. The headline metric is
-        <strong>MASE</strong> — mean absolute error scaled by the in-sample
-        seasonal-naive error — because it is comparable across series and states the
+        <strong>MASE</strong> (mean absolute error scaled by the in-sample
+        seasonal-naive error), because it is comparable across series and states the
         improvement over the benchmark directly (MASE&nbsp;&lt;&nbsp;1 means you beat it).
       </p>
       <p>
         The ML model (LightGBM on lag, rolling, and calendar/holiday features,
         forecast recursively) is the interesting honest result: it does
         <em>not</em> beat the classical seasonal models on this single rigid-weekly
-        series. That's expected — gradient boosting earns its keep across
+        series. That's expected. Gradient boosting earns its keep across
         <em>many</em> series with a global model, not on one smooth aggregate where
         a well-specified SARIMA is hard to beat. Reporting that is the point.
       </p>
@@ -199,8 +199,8 @@
       <p>
         There's no labelled promotion in the data, so I simulate one and check the
         estimator. A synthetic 24-store × 180-day panel is built from the real
-        demand <em>shape</em> — shared seasonality, store-level scaling, noise — and
-        a known <strong>+15%</strong> uplift is applied to treated stores in the
+        demand <em>shape</em> (shared seasonality, store-level scaling, noise), and
+        a known +15% uplift is applied to treated stores in the
         post period. A two-way fixed-effects difference-in-differences on log demand
         (store fixed effects absorb level, date fixed effects absorb the common
         seasonal movement) recovers the truth:
@@ -225,8 +225,8 @@
       </p>
       <ul>
         <li><code>pip install -r requirements.txt</code></li>
-        <li><code>python run.py</code> — downloads, backtests, writes every figure and the metrics report</li>
-        <li><code>pytest -q</code> — 26 tests (metrics, feature-leakage, baselines, backtest, DiD)</li>
+        <li><code>python run.py</code> downloads the data, runs the backtests, and writes every figure and the metrics report</li>
+        <li><code>pytest -q</code> runs 26 tests (metrics, feature-leakage, baselines, backtest, DiD)</li>
       </ul>
       <div class="cta-row" style="margin-top:24px">
         <a class="btn primary" href="https://github.com/wavde/demand-forecasting" target="_blank" rel="noopener">View the code on GitHub&nbsp;↗</a>
