@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" width="320" height="200">
+<style>
+.bg{fill:#f3f4f8}.ink{fill:#1c2230}.mute{fill:#5a6274}.a{fill:#2b55c7}.b{fill:#c2410c}.c{fill:#c9cfdb}
+text{font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:10.5px}
+.cap{font-size:11px;font-weight:600}
+@media (prefers-color-scheme:dark){.bg{fill:#171b23}.ink{fill:#e6e9ef}.mute{fill:#9ba3b2}.a{fill:#8ab4ff}.b{fill:#ff9f6b}.c{fill:#2c3442}}
+</style>
+<defs><pattern id="m" x="20" y="36" width="27" height="27" patternUnits="userSpaceOnUse"><rect class="c" width="22" height="22" rx="3"/></pattern></defs>
+<rect class="bg" width="320" height="200"/>
+<text class="cap ink" x="16" y="22">Illustration: geo test and control markets</text>
+<rect x="20" y="36" width="265" height="130" fill="url(#m)"/>
+<g class="b"><rect x="47" y="36" width="22" height="22" rx="3"/><rect x="182" y="36" width="22" height="22" rx="3"/><rect x="101" y="63" width="22" height="22" rx="3"/><rect x="236" y="63" width="22" height="22" rx="3"/><rect x="20" y="90" width="22" height="22" rx="3"/><rect x="155" y="90" width="22" height="22" rx="3"/><rect x="74" y="117" width="22" height="22" rx="3"/><rect x="209" y="117" width="22" height="22" rx="3"/><rect x="128" y="144" width="22" height="22" rx="3"/><rect x="263" y="144" width="22" height="22" rx="3"/></g>
+<g class="a"><rect x="101" y="36" width="22" height="22" rx="3"/><rect x="236" y="36" width="22" height="22" rx="3"/><rect x="20" y="63" width="22" height="22" rx="3"/><rect x="155" y="63" width="22" height="22" rx="3"/><rect x="74" y="90" width="22" height="22" rx="3"/><rect x="209" y="90" width="22" height="22" rx="3"/><rect x="128" y="117" width="22" height="22" rx="3"/><rect x="263" y="117" width="22" height="22" rx="3"/><rect x="47" y="144" width="22" height="22" rx="3"/><rect x="182" y="144" width="22" height="22" rx="3"/></g>
+<rect class="b" x="20" y="178" width="10" height="10" rx="2"/><text class="mute" x="35" y="187">test markets</text>
+<rect class="a" x="112" y="178" width="10" height="10" rx="2"/><text class="mute" x="127" y="187">control markets</text>
+</svg>

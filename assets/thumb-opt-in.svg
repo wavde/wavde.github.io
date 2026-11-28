@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" width="320" height="200">
+<style>
+.bg{fill:#f3f4f8}.ink{fill:#1c2230}.mute{fill:#5a6274}.a{fill:#2b55c7}.b{fill:#c2410c}.c{fill:#8f98aa}
+text{font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:10.5px}
+.cap{font-size:11px;font-weight:600}.val{font-weight:600}
+@media (prefers-color-scheme:dark){.bg{fill:#171b23}.ink{fill:#e6e9ef}.mute{fill:#9ba3b2}.a{fill:#8ab4ff}.b{fill:#ff9f6b}.c{fill:#5d6678}}
+</style>
+<rect class="bg" width="320" height="200"/>
+<text class="cap ink" x="16" y="22">Bias of the DiD estimate, sessions/week</text>
+<text class="mute" x="16" y="51">Selection on observed traits</text>
+<rect class="c" x="16" y="56" width="2" height="12"/>
+<text class="val ink" x="24" y="66">+0.001</text>
+<text class="mute" x="16" y="89">Stable power-user trait</text>
+<rect class="c" x="16" y="94" width="2" height="12"/>
+<text class="val ink" x="24" y="104">−0.001</text>
+<text class="mute" x="16" y="127">Pre-launch growth trend · placebo flags 95%</text>
+<rect class="a" x="16" y="132" width="114.4" height="12" rx="2"/>
+<text class="val ink" x="136.4" y="142">+0.360</text>
+<text class="mute" x="16" y="165">Adopt as need rises · placebo flags 6.5%</text>
+<rect class="b" x="16" y="170" width="230" height="12" rx="2"/>
+<text class="val ink" x="252" y="180">+0.724</text>
+</svg>

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" width="320" height="200">
+<style>
+.bg{fill:#f3f4f8}.ink{fill:#1c2230}.mute{fill:#5a6274}.grid{stroke:#c3c9d6}.as{stroke:#2b55c7}.bs{stroke:#c2410c}
+text{font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:10.5px}
+.cap{font-size:11px;font-weight:600}
+@media (prefers-color-scheme:dark){.bg{fill:#171b23}.ink{fill:#e6e9ef}.mute{fill:#9ba3b2}.grid{stroke:#3a4253}.as{stroke:#8ab4ff}.bs{stroke:#ff9f6b}}
+</style>
+<rect class="bg" width="320" height="200"/>
+<text class="cap ink" x="16" y="22">Illustration: treated unit vs synthetic control</text>
+<line class="grid" x1="210" y1="36" x2="210" y2="150" stroke-width="1" stroke-dasharray="3 3"/>
+<text class="mute" x="216" y="44">intervention</text>
+<polyline class="as" fill="none" stroke-width="2.5" stroke-dasharray="5 4" stroke-linejoin="round" points="20,120 40,112 60,118 80,104 100,110 120,98 140,104 160,92 180,96 200,88 220,92 240,84 260,88 280,80 300,84"/>
+<polyline class="bs" fill="none" stroke-width="2.5" stroke-linejoin="round" points="20,118 40,114 60,116 80,106 100,108 120,100 140,102 160,94 180,95 200,89 220,72 240,62 260,60 280,52 300,54"/>
+<line class="bs" x1="16" y1="176" x2="34" y2="176" stroke-width="2.5"/>
+<text class="mute" x="40" y="180">treated</text>
+<line class="as" x1="100" y1="176" x2="118" y2="176" stroke-width="2.5" stroke-dasharray="5 4"/>
+<text class="mute" x="124" y="180">synthetic control (weighted donors)</text>
+</svg>

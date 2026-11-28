@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" width="320" height="200">
+<style>
+text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;font-size:10.5px}
+.p{fill:#8ab4ff}.t{fill:#e6e9ef}.o{fill:#9fe0b4}
+</style>
+<rect width="320" height="200" fill="#11151c"/>
+<rect width="320" height="22" fill="#1b2029"/>
+<circle cx="14" cy="11" r="4" fill="#ff6b5f"/><circle cx="28" cy="11" r="4" fill="#f5c542"/><circle cx="42" cy="11" r="4" fill="#5fd17a"/>
+<text x="16" y="46"><tspan class="p">$ </tspan><tspan class="t">pip install experiment-toolkit</tspan></text>
+<text x="16" y="74"><tspan class="p">$ </tspan><tspan class="t">experiment-toolkit sample-size \</tspan></text>
+<text class="t" x="16" y="90">    --mde 0.02 --sd 1.0</text>
+<text class="o" x="16" y="108">Required per-arm sample size: 39,244</text>
+<text x="16" y="136"><tspan class="p">$ </tspan><tspan class="t">experiment-toolkit mde \</tspan></text>
+<text class="t" x="16" y="152">    --n 10000 --sd 1.0</text>
+<text class="o" x="16" y="170">Detectable effect (MDE): 0.0396</text>
+</svg>

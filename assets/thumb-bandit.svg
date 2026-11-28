@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" width="320" height="200">
+<style>
+.bg{fill:#f3f4f8}.ink{fill:#1c2230}.mute{fill:#5a6274}.a{fill:#2b55c7}.b{fill:#c2410c}.c{fill:#8f98aa}
+text{font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:10.5px}
+.cap{font-size:11px;font-weight:600}.val{font-weight:600}
+@media (prefers-color-scheme:dark){.bg{fill:#171b23}.ink{fill:#e6e9ef}.mute{fill:#9ba3b2}.a{fill:#8ab4ff}.b{fill:#ff9f6b}.c{fill:#5d6678}}
+</style>
+<rect class="bg" width="320" height="200"/>
+<text class="cap ink" x="16" y="22">Lift of the bandit's leading creative</text>
+<text class="mute" x="16" y="36">variant lifts spread around zero, clicks drifting</text>
+<text class="mute" x="16" y="67">True lift</text>
+<rect class="c" x="16" y="72" width="80.4" height="14" rx="2"/>
+<text class="val ink" x="102.4" y="83">+5.7%</text>
+<text class="mute" x="16" y="113">IPS on the same log</text>
+<rect class="b" x="16" y="118" width="108.7" height="14" rx="2"/>
+<text class="val ink" x="130.7" y="129">+7.7%</text>
+<text class="mute" x="16" y="159">Raw dashboard lift</text>
+<rect class="b" x="16" y="164" width="230" height="14" rx="2"/>
+<text class="val ink" x="252" y="175">+16.3%</text>
+</svg>

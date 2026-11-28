@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" width="320" height="200">
+<style>
+text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;font-size:11px}
+.k{fill:#8ab4ff}.t{fill:#e6e9ef}.m{fill:#8b94a6}
+</style>
+<rect width="320" height="200" fill="#11151c"/>
+<text class="m" x="16" y="32">-- new session after 30 min idle</text>
+<text x="16" y="52"><tspan class="k">SELECT</tspan><tspan class="t"> user_id, event_ts,</tspan></text>
+<text x="16" y="70"><tspan class="t">  </tspan><tspan class="k">SUM</tspan><tspan class="t">(is_new_session) </tspan><tspan class="k">OVER</tspan><tspan class="t"> (</tspan></text>
+<text x="16" y="88"><tspan class="t">    </tspan><tspan class="k">PARTITION BY</tspan><tspan class="t"> user_id</tspan></text>
+<text x="16" y="106"><tspan class="t">    </tspan><tspan class="k">ORDER BY</tspan><tspan class="t"> event_ts</tspan></text>
+<text x="16" y="124"><tspan class="t">  ) </tspan><tspan class="k">AS</tspan><tspan class="t"> session_id</tspan></text>
+<text x="16" y="142"><tspan class="k">FROM</tspan><tspan class="t"> events_flagged;</tspan></text>
+<text class="m" x="16" y="176">-- illustration, not from the repo</text>
+</svg>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" width="320" height="200">
+<style>
+.bg{fill:#f3f4f8}.ink{fill:#1c2230}.mute{fill:#5a6274}.a{fill:#2b55c7}.b{fill:#c2410c}.c{fill:#8f98aa}
+text{font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:10.5px}
+.cap{font-size:11px;font-weight:600}.val{font-weight:600}
+@media (prefers-color-scheme:dark){.bg{fill:#171b23}.ink{fill:#e6e9ef}.mute{fill:#9ba3b2}.a{fill:#8ab4ff}.b{fill:#ff9f6b}.c{fill:#5d6678}}
+</style>
+<rect class="bg" width="320" height="200"/>
+<text class="cap ink" x="16" y="22">Human labels per arm for 80% power</text>
+<text class="mute" x="16" y="51">Human labels only</text>
+<rect class="c" x="16" y="56" width="230" height="12" rx="2"/>
+<text class="val ink" x="252" y="66">4,126</text>
+<text class="mute" x="16" y="89">PPI++, judge 95% accurate</text>
+<rect class="a" x="16" y="94" width="54.7" height="12" rx="2"/>
+<text class="val ink" x="76.7" y="104">982</text>
+<text class="mute" x="16" y="127">PPI++, judge 85% accurate</text>
+<rect class="a" x="16" y="132" width="133.6" height="12" rx="2"/>
+<text class="val ink" x="155.6" y="142">2,397</text>
+<text class="mute" x="16" y="165">PPI++, judge 70% accurate</text>
+<rect class="a" x="16" y="170" width="201.2" height="12" rx="2"/>
+<text class="val ink" x="223.2" y="180">3,610</text>
+</svg>

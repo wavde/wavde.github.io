@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" width="320" height="200">
+<style>
+.bg{fill:#f3f4f8}.ink{fill:#1c2230}.mute{fill:#5a6274}.a{fill:#2b55c7}.b{fill:#c2410c}.grid{stroke:#5a6274}
+text{font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:10.5px}
+.cap{font-size:11px;font-weight:600}.val{font-weight:600}
+@media (prefers-color-scheme:dark){.bg{fill:#171b23}.ink{fill:#e6e9ef}.mute{fill:#9ba3b2}.a{fill:#8ab4ff}.b{fill:#ff9f6b}.grid{stroke:#9ba3b2}}
+</style>
+<rect class="bg" width="320" height="200"/>
+<text class="cap ink" x="16" y="22">Platform credit ÷ true incremental conversions</text>
+<text class="mute" x="16" y="51">Random targeting</text>
+<rect class="b" x="16" y="56" width="164.3" height="12" rx="2"/>
+<text class="val ink" x="186.3" y="66">2.50x</text>
+<text class="mute" x="16" y="89">Score 0.95-correlated with intent</text>
+<rect class="b" x="16" y="94" width="225.4" height="12" rx="2"/>
+<text class="val ink" x="247.4" y="104">3.43x</text>
+<line class="grid" x1="81.7" y1="50" x2="81.7" y2="112" stroke-width="1.2" stroke-dasharray="3 3"/>
+<text class="mute" x="16" y="128">dashed line = truth (1x)</text>
+<text class="val a" x="16" y="158">Ghost-ads holdout: unbiased at every</text>
+<text class="mute" x="16" y="174">targeting sharpness (bias within ±0.7%)</text>
+</svg>
