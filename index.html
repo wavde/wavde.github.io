@@ -7,8 +7,8 @@
   <title>Tejas Wavde · Measurement, experimentation, and causal inference for product</title>
   <meta name="description" content="Case studies, a PyPI package, and essays on measuring what a product change did: AI features scored by LLM judges, A/B tests and quasi-experiments, paid-media measurement, and forecasting." />
   <meta name="author" content="Tejas Wavde" />
-  <meta name="theme-color" content="#f8f7f3" media="(prefers-color-scheme: light)" />
-  <meta name="theme-color" content="#141413" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#fbfaf7" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#121211" media="(prefers-color-scheme: dark)" />
 
   <!-- Open Graph / social -->
   <meta property="og:type" content="website" />
@@ -27,8 +27,10 @@
   <meta name="twitter:description" content="Case studies, a PyPI package, and essays on measuring AI features, A/B tests, paid media, and forecasts." />
 
   <link rel="canonical" href="https://wavde.github.io/" />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23141413'/%3E%3Ctext x='50' y='66' font-family='ui-monospace,monospace' font-size='56' font-weight='700' text-anchor='middle' fill='%235ccfbf'%3Etw%3C/text%3E%3C/svg%3E" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%231a1917'/%3E%3Ctext x='50' y='68' font-family='Georgia,serif' font-size='58' text-anchor='middle' fill='%23fbfaf7'%3Etw%3C/text%3E%3C/svg%3E" />
 
+  <link rel="preload" href="assets/fonts/newsreader-latin-var.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="styles.css" />
 
   <script type="application/ld+json">
@@ -77,34 +79,108 @@
     <section class="intro" id="top" aria-labelledby="name-h">
       <div class="intro-id">
         <img class="avatar" src="assets/headshot.jpg" alt="Tejas Wavde" width="480" height="480" fetchpriority="high" />
-        <div class="intro-name">
-          <!-- Reads "Tejas / wavde", like a GitHub profile: the surname is also the handle. -->
-          <h1 id="name-h" class="name"><span class="first">Tejas</span> <span class="last">Wavde</span></h1>
+        <div>
+          <h1 id="name-h" class="name">Tejas Wavde</h1>
           <p class="role">Data scientist · Microsoft</p>
         </div>
       </div>
-      <p class="tagline">I like to find out what actually moved the number.</p>
+
+      <figure class="pov">
+        <blockquote cite="https://github.com/wavde/wavde/blob/main/writing/which-number-supports-which-decision.md">
+          <p>When someone shows you a number about an AI feature, ask two questions before acting on it: what was randomized, and who labeled the outcome?</p>
+        </blockquote>
+        <figcaption>From the essay <a href="https://github.com/wavde/wavde/blob/main/writing/which-number-supports-which-decision.md" target="_blank" rel="noopener">Which number supports which decision</a></figcaption>
+      </figure>
+
       <p class="statement">
-        Experiments and causal inference for AI features, paid media, and forecasts. Most projects
-        check the method against a known answer and end with a decision rule.
+        I like to find out what actually moved the number. I work on experiments and causal
+        inference for AI features, paid media, and forecasts. Most projects check the method
+        against a known answer and end with a decision rule.
       </p>
       <nav aria-label="Profile">
         <ul class="profile-links">
+          <li><a href="#writing">Writing</a></li>
+          <li><a href="#work">Work</a></li>
           <li><a href="https://github.com/wavde" target="_blank" rel="noopener me">GitHub</a></li>
           <li><a href="https://www.linkedin.com/in/tejaswavde/" target="_blank" rel="noopener me">LinkedIn</a></li>
           <li><a href="https://pypi.org/project/experiment-toolkit/" target="_blank" rel="noopener">PyPI</a></li>
-          <li><a href="#writing">Writing</a></li>
-          <li><a href="#contact">Contact</a></li>
         </ul>
       </nav>
     </section>
 
-    <figure class="pov">
-      <blockquote cite="https://github.com/wavde/wavde/blob/main/writing/which-number-supports-which-decision.md">
-        <p>When someone shows you a number about an AI feature, ask two questions before acting on it: what was randomized, and who labeled the outcome?</p>
-      </blockquote>
-      <figcaption>From <a href="https://github.com/wavde/wavde/blob/main/writing/which-number-supports-which-decision.md" target="_blank" rel="noopener">Which number supports which decision</a></figcaption>
-    </figure>
+    <section class="block" id="writing" aria-labelledby="writing-h">
+      <div class="block-head">
+        <h2 id="writing-h">Writing</h2>
+        <a class="block-more" href="https://github.com/wavde/wavde/tree/main/writing" target="_blank" rel="noopener">All essays ↗</a>
+      </div>
+
+      <p class="block-lede">Short essays on the methods behind the case studies. Start with these three.</p>
+
+      <ol class="start" id="start" aria-label="Start here">
+        <li>
+          <a class="start-title" href="https://github.com/wavde/wavde/blob/main/writing/which-number-supports-which-decision.md" target="_blank" rel="noopener">Which number supports which decision: measuring AI features</a>
+          <p>Twelve decisions about AI features, the number teams are usually shown for each, and the number that actually supports it.</p>
+        </li>
+        <li>
+          <a class="start-title" href="https://github.com/wavde/wavde/blob/main/writing/offline-evals-vs-online-ab.md" target="_blank" rel="noopener">An offline eval win is evidence about the eval set</a>
+          <p>Use offline evals to choose what to test, and an online A/B to ship.</p>
+        </li>
+        <li>
+          <a class="start-title" href="https://github.com/wavde/wavde/blob/main/writing/uplift-targeting-replication-hillstrom.md" target="_blank" rel="noopener">It didn't replicate: propensity vs uplift targeting on a second randomized dataset</a>
+          <p>An earlier targeting rule, revised after a second dataset disagreed.</p>
+        </li>
+      </ol>
+
+      <h3 class="label essays-head">All 25 essays, by theme</h3>
+
+      <div class="essay-groups">
+        <details>
+          <summary>Measuring AI features <span class="count">11<span class="vh"> essays</span></span></summary>
+          <ul class="essays">
+            <li><a href="https://github.com/wavde/wavde/blob/main/writing/which-number-supports-which-decision.md" target="_blank" rel="noopener">Which number supports which decision: measuring AI features</a></li>
+            <li><a href="https://github.com/wavde/wavde/blob/main/writing/classic-case-studies-reread-2026.md" target="_blank" rel="noopener">Five classic data science case studies, re-read in 2026</a></li>
+            <li><a href="https://github.com/wavde/wavde/blob/main/writing/llm-judge-noise-in-ab-tests.md" target="_blank" rel="noopener">LLM-as-judge is a noisy metric: what it does to A/B power and bias</a></li>
+            <li><a href="https://github.com/wavde/wavde/blob/main/writing/real-judge-audit-mt-bench.md" target="_blank" rel="noopener">A real LLM judge favours the winner: auditing GPT-4 against expert humans</a></li>
+            <li><a href="https://github.com/wavde/wavde/blob/main/writing/ppi-with-covariates-label-budget.md" target="_blank" rel="noopener">A covariate stacks on the judge, but a better judge beats both</a></li>
+            <li><a href="https://github.com/wavde/wavde/blob/main/writing/judge-drift-mid-test.md" target="_blank" rel="noopener">Upgrading the judge mid-test is safe only if your labels know about it</a></li>
+            <li><a href="https://github.com/wavde/wavde/blob/main/writing/silent-judge-drift.md" target="_blank" rel="noopener">When the judge drifts silently, random labels protect the readout</a></li>
+            <li><a href="https://github.com/wavde/wavde/blob/main/writing/canary-set-judge-drift.md" target="_blank" rel="noopener">A canary set catches a drifting judge without blaming real quality changes</a></li>
+            <li><a href="https://github.com/wavde/wavde/blob/main/writing/offline-evals-vs-online-ab.md" target="_blank" rel="noopener">An offline eval win is evidence about the eval set</a></li>
+            <li><a href="https://github.com/wavde/wavde/blob/main/writing/opt-in-ai-adoption-observational-bias.md" target="_blank" rel="noopener">Opt-in AI features: when an observational impact estimate is usable</a></li>
+            <li><a href="https://github.com/wavde/wavde/blob/main/writing/staggered-rollout-vs-holdout.md" target="_blank" rel="noopener">A staggered rollout can't see novelty: holdout vs rollout for opt-in AI features</a></li>
+          </ul>
+        </details>
+        <details>
+          <summary>Marketing measurement and targeting <span class="count">6<span class="vh"> essays</span></span></summary>
+          <ul class="essays">
+            <li><a href="https://github.com/wavde/wavde/blob/main/writing/ai-mediated-marketing-measurement.md" target="_blank" rel="noopener">Measuring marketing when the algorithm runs the campaign</a></li>
+            <li><a href="https://github.com/wavde/wavde/blob/main/writing/propensity-vs-uplift-targeting-criteo.md" target="_blank" rel="noopener">The targeting model already knows who would convert</a></li>
+            <li><a href="https://github.com/wavde/wavde/blob/main/writing/uplift-targeting-replication-hillstrom.md" target="_blank" rel="noopener">It didn't replicate: propensity vs uplift targeting on a second randomized dataset</a></li>
+            <li><a href="https://github.com/wavde/wavde/blob/main/writing/mmm-vs-incrementality.md" target="_blank" rel="noopener">MMM vs incrementality: what each answers and what neither does</a></li>
+            <li><a href="https://github.com/wavde/wavde/blob/main/writing/geo-holdouts-as-paid-media-ab.md" target="_blank" rel="noopener">Geo holdouts as paid-media A/B</a></li>
+            <li><a href="https://github.com/wavde/wavde/blob/main/writing/last-touch-under-credits-upper-funnel.md" target="_blank" rel="noopener">Last-touch attribution systematically under-credits upper funnel</a></li>
+          </ul>
+        </details>
+        <details>
+          <summary>Experimentation and causal inference <span class="count">6<span class="vh"> essays</span></span></summary>
+          <ul class="essays">
+            <li><a href="https://github.com/wavde/wavde/blob/main/writing/cuped-inside-sequential-testing.md" target="_blank" rel="noopener">CUPED inside sequential testing: two variance reductions that compound</a></li>
+            <li><a href="https://github.com/wavde/wavde/blob/main/writing/finding-and-fixing-msprt-bug.md" target="_blank" rel="noopener">Finding (and fixing) a 17% Type-I error bug in an mSPRT implementation</a></li>
+            <li><a href="https://github.com/wavde/wavde/blob/main/writing/twfe-lies-on-staggered-rollouts.md" target="_blank" rel="noopener">When TWFE lies: staggered rollouts and what Callaway-Sant'Anna buys you</a></li>
+            <li><a href="https://github.com/wavde/wavde/blob/main/writing/what-lalonde-taught-me.md" target="_blank" rel="noopener">LaLonde, revisited: what a replication tells you about PSM, IPW, and AIPW</a></li>
+            <li><a href="https://github.com/wavde/wavde/blob/main/writing/e-values-for-observational-memos.md" target="_blank" rel="noopener">E-values: a one-number sensitivity check for observational memos</a></li>
+            <li><a href="https://github.com/wavde/wavde/blob/main/writing/picking-a-north-star-metric.md" target="_blank" rel="noopener">Picking a north-star metric when every candidate has a tradeoff</a></li>
+          </ul>
+        </details>
+        <details>
+          <summary>Forecasting <span class="count">2<span class="vh"> essays</span></span></summary>
+          <ul class="essays">
+            <li><a href="https://github.com/wavde/wavde/blob/main/writing/pretrained-forecasters-vs-sarima.md" target="_blank" rel="noopener">Pretrained forecasters vs SARIMA: when zero-shot wins, and when it doesn't</a></li>
+            <li><a href="https://github.com/wavde/wavde/blob/main/writing/when-boosting-loses-to-sarima.md" target="_blank" rel="noopener">When boosting loses to SARIMA: baselines, MASE, and honest backtests</a></li>
+          </ul>
+        </details>
+      </div>
+    </section>
 
     <section class="block" id="work" aria-labelledby="work-h">
       <div class="block-head">
@@ -309,75 +385,6 @@
       </div>
     </section>
 
-    <section class="block" id="writing" aria-labelledby="writing-h">
-      <div class="block-head">
-        <h2 id="writing-h">Writing</h2>
-        <a class="block-more" href="https://github.com/wavde/wavde/tree/main/writing" target="_blank" rel="noopener">All essays ↗</a>
-      </div>
-
-      <ul class="rows start" id="start" aria-label="Start here">
-        <li>
-          <a class="row-title" href="https://github.com/wavde/wavde/blob/main/writing/which-number-supports-which-decision.md" target="_blank" rel="noopener">Which number supports which decision: measuring AI features</a>
-          <p>Twelve decisions about AI features, the number teams are usually shown for each, and the number that actually supports it.</p>
-        </li>
-        <li>
-          <a class="row-title" href="https://github.com/wavde/wavde/blob/main/writing/offline-evals-vs-online-ab.md" target="_blank" rel="noopener">An offline eval win is evidence about the eval set</a>
-          <p>Use offline evals to choose what to test, and an online A/B to ship.</p>
-        </li>
-        <li>
-          <a class="row-title" href="https://github.com/wavde/wavde/blob/main/writing/uplift-targeting-replication-hillstrom.md" target="_blank" rel="noopener">It didn't replicate: propensity vs uplift targeting on a second randomized dataset</a>
-          <p>An earlier targeting rule, revised after a second dataset disagreed.</p>
-        </li>
-      </ul>
-
-      <div class="essay-groups">
-        <details>
-          <summary>Measuring AI features <span class="count">11<span class="vh"> essays</span></span></summary>
-          <ul class="essays">
-            <li><a href="https://github.com/wavde/wavde/blob/main/writing/which-number-supports-which-decision.md" target="_blank" rel="noopener">Which number supports which decision: measuring AI features</a></li>
-            <li><a href="https://github.com/wavde/wavde/blob/main/writing/classic-case-studies-reread-2026.md" target="_blank" rel="noopener">Five classic data science case studies, re-read in 2026</a></li>
-            <li><a href="https://github.com/wavde/wavde/blob/main/writing/llm-judge-noise-in-ab-tests.md" target="_blank" rel="noopener">LLM-as-judge is a noisy metric: what it does to A/B power and bias</a></li>
-            <li><a href="https://github.com/wavde/wavde/blob/main/writing/real-judge-audit-mt-bench.md" target="_blank" rel="noopener">A real LLM judge favours the winner: auditing GPT-4 against expert humans</a></li>
-            <li><a href="https://github.com/wavde/wavde/blob/main/writing/ppi-with-covariates-label-budget.md" target="_blank" rel="noopener">A covariate stacks on the judge, but a better judge beats both</a></li>
-            <li><a href="https://github.com/wavde/wavde/blob/main/writing/judge-drift-mid-test.md" target="_blank" rel="noopener">Upgrading the judge mid-test is safe only if your labels know about it</a></li>
-            <li><a href="https://github.com/wavde/wavde/blob/main/writing/silent-judge-drift.md" target="_blank" rel="noopener">When the judge drifts silently, random labels protect the readout</a></li>
-            <li><a href="https://github.com/wavde/wavde/blob/main/writing/canary-set-judge-drift.md" target="_blank" rel="noopener">A canary set catches a drifting judge without blaming real quality changes</a></li>
-            <li><a href="https://github.com/wavde/wavde/blob/main/writing/offline-evals-vs-online-ab.md" target="_blank" rel="noopener">An offline eval win is evidence about the eval set</a></li>
-            <li><a href="https://github.com/wavde/wavde/blob/main/writing/opt-in-ai-adoption-observational-bias.md" target="_blank" rel="noopener">Opt-in AI features: when an observational impact estimate is usable</a></li>
-            <li><a href="https://github.com/wavde/wavde/blob/main/writing/staggered-rollout-vs-holdout.md" target="_blank" rel="noopener">A staggered rollout can't see novelty: holdout vs rollout for opt-in AI features</a></li>
-          </ul>
-        </details>
-        <details>
-          <summary>Marketing measurement and targeting <span class="count">6<span class="vh"> essays</span></span></summary>
-          <ul class="essays">
-            <li><a href="https://github.com/wavde/wavde/blob/main/writing/ai-mediated-marketing-measurement.md" target="_blank" rel="noopener">Measuring marketing when the algorithm runs the campaign</a></li>
-            <li><a href="https://github.com/wavde/wavde/blob/main/writing/propensity-vs-uplift-targeting-criteo.md" target="_blank" rel="noopener">The targeting model already knows who would convert</a></li>
-            <li><a href="https://github.com/wavde/wavde/blob/main/writing/uplift-targeting-replication-hillstrom.md" target="_blank" rel="noopener">It didn't replicate: propensity vs uplift targeting on a second randomized dataset</a></li>
-            <li><a href="https://github.com/wavde/wavde/blob/main/writing/mmm-vs-incrementality.md" target="_blank" rel="noopener">MMM vs incrementality: what each answers and what neither does</a></li>
-            <li><a href="https://github.com/wavde/wavde/blob/main/writing/geo-holdouts-as-paid-media-ab.md" target="_blank" rel="noopener">Geo holdouts as paid-media A/B</a></li>
-            <li><a href="https://github.com/wavde/wavde/blob/main/writing/last-touch-under-credits-upper-funnel.md" target="_blank" rel="noopener">Last-touch attribution systematically under-credits upper funnel</a></li>
-          </ul>
-        </details>
-        <details>
-          <summary>Experimentation and causal inference <span class="count">6<span class="vh"> essays</span></span></summary>
-          <ul class="essays">
-            <li><a href="https://github.com/wavde/wavde/blob/main/writing/cuped-inside-sequential-testing.md" target="_blank" rel="noopener">CUPED inside sequential testing: two variance reductions that compound</a></li>
-            <li><a href="https://github.com/wavde/wavde/blob/main/writing/finding-and-fixing-msprt-bug.md" target="_blank" rel="noopener">Finding (and fixing) a 17% Type-I error bug in an mSPRT implementation</a></li>
-            <li><a href="https://github.com/wavde/wavde/blob/main/writing/twfe-lies-on-staggered-rollouts.md" target="_blank" rel="noopener">When TWFE lies: staggered rollouts and what Callaway-Sant'Anna buys you</a></li>
-            <li><a href="https://github.com/wavde/wavde/blob/main/writing/what-lalonde-taught-me.md" target="_blank" rel="noopener">LaLonde, revisited: what a replication tells you about PSM, IPW, and AIPW</a></li>
-            <li><a href="https://github.com/wavde/wavde/blob/main/writing/e-values-for-observational-memos.md" target="_blank" rel="noopener">E-values: a one-number sensitivity check for observational memos</a></li>
-            <li><a href="https://github.com/wavde/wavde/blob/main/writing/picking-a-north-star-metric.md" target="_blank" rel="noopener">Picking a north-star metric when every candidate has a tradeoff</a></li>
-          </ul>
-        </details>
-        <details>
-          <summary>Forecasting <span class="count">2<span class="vh"> essays</span></span></summary>
-          <ul class="essays">
-            <li><a href="https://github.com/wavde/wavde/blob/main/writing/pretrained-forecasters-vs-sarima.md" target="_blank" rel="noopener">Pretrained forecasters vs SARIMA: when zero-shot wins, and when it doesn't</a></li>
-            <li><a href="https://github.com/wavde/wavde/blob/main/writing/when-boosting-loses-to-sarima.md" target="_blank" rel="noopener">When boosting loses to SARIMA: baselines, MASE, and honest backtests</a></li>
-          </ul>
-        </details>
-      </div>
-    </section>
 
     <section class="block" id="fun" aria-labelledby="fun-h">
       <div class="block-head">

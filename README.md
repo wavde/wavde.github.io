@@ -7,18 +7,28 @@ Plain HTML + CSS, no build step, no frameworks or external scripts. Edit
 
 ## Layout
 
-- `index.html`: the home page, mobile-first. In order: a short intro (a
-  stacked "Tejas / wavde" name that reads like a GitHub profile header, role,
-  one-line tagline, one-sentence bio, profile links), one pull quote, **Selected work** (six
-  cards), **More work** (every other project as a compact row, grouped by theme
-  under the `#ai`, `#causal`, `#marketing`, `#forecasting` and `#product`
-  anchors), **Writing** (three picks, then every essay in collapsible groups),
-  **For fun** and **Contact**. Each card has one chart, a one-line context, a
-  one-sentence takeaway whose numbers are quoted from that repo's README or
-  results page, and links to the results, code and essay.
-- `styles.css`: shared by both pages. System fonts only (sans for headings and
-  links, serif for prose, small mono caps for metadata); light and dark follow
-  `prefers-color-scheme`. Links and buttons keep a 44px touch target.
+- `index.html`: the home page, mobile-first. In order: an intro (headshot,
+  full name, role, the point of view set large as a quote from
+  *Which number supports which decision*, a short bio, profile links),
+  **Writing** (three picks, then every essay in collapsible groups),
+  **Selected work** (six cards), **More work** (every other project as a
+  compact row, grouped by theme under the `#ai`, `#causal`, `#marketing`,
+  `#forecasting` and `#product` anchors), **For fun** and **Contact**. Each
+  card has one chart, a one-line context, a one-sentence takeaway whose numbers
+  are quoted from that repo's README or results page, and links to the
+  results, code and essay.
+- `styles.css`: shared by both pages. Newsreader (serif) for names, headings
+  and prose; Inter (sans) for labels, links and controls. Light and dark follow
+  `prefers-color-scheme`; text meets WCAG AA in both. Links and buttons keep a
+  44px touch target.
+- `assets/fonts/`: self-hosted variable WOFF2 files, subset to Latin with
+  `fontTools` (`pyftsubset`-style) from the
+  [Google Fonts](https://github.com/google/fonts) sources. Inter is limited to
+  weights 400 to 700 at its text optical size (31 KB); Newsreader roman keeps its
+  optical-size axis with weights 400 to 600 (95 KB); Newsreader italic is a single
+  400 weight (66 KB) and only loads where italics appear. Both families are
+  under the SIL Open Font License 1.1; the licenses are in
+  `assets/fonts/OFL-*.txt`.
 - `demand-forecasting.html`: the long-form forecasting write-up.
 - `assets/thumb-*.svg`: original thumbnails. Bar and line charts plot only
   numbers published in the linked repo; the rest are labelled illustrations.
@@ -30,7 +40,11 @@ Plain HTML + CSS, no build step, no frameworks or external scripts. Edit
 
 `assets/headshot.jpg` is the intro photo and the social preview image: a
 480×480 JPEG with its metadata stripped and everything outside the circle
-filled with the page background. To replace it, keep the same name and size.
+filled with the light page background. To replace it, keep the same name and
+size. `assets/headshot-round.png` is the same photo at 320×320 with a
+transparent background outside the circle; the GitHub profile README
+([wavde/wavde](https://github.com/wavde/wavde)) embeds it by URL so it looks
+right in GitHub's light and dark themes. Keep that path stable.
 
 `/games/` and `/curiosity-lab/` are served by the
 [games](https://github.com/wavde/games) and
