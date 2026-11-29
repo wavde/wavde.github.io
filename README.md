@@ -24,8 +24,8 @@ Plain HTML + CSS, no build step, no frameworks or external scripts. Edit
 - `assets/fonts/`: self-hosted variable WOFF2 files, subset to Latin with
   `fontTools` (`pyftsubset`-style) from the
   [Google Fonts](https://github.com/google/fonts) sources. Inter is limited to
-  weights 400–700 at its text optical size (31 KB); Newsreader roman keeps its
-  optical-size axis with weights 400–600 (95 KB); Newsreader italic is a single
+  weights 400 to 700 at its text optical size (31 KB); Newsreader roman keeps its
+  optical-size axis with weights 400 to 600 (95 KB); Newsreader italic is a single
   400 weight (66 KB) and only loads where italics appear. Both families are
   under the SIL Open Font License 1.1; the licenses are in
   `assets/fonts/OFL-*.txt`.
