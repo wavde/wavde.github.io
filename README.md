@@ -7,8 +7,9 @@ Plain HTML + CSS, no build step, no frameworks or external scripts. Edit
 
 ## Layout
 
-- `index.html`: the home page, mobile-first. In order: a short intro (name,
-  role, two-sentence bio, profile links), one pull quote, **Selected work** (six
+- `index.html`: the home page, mobile-first. In order: a short intro (a
+  stacked "Tejas / wavde" name that reads like a GitHub profile header, role,
+  one-line tagline, one-sentence bio, profile links), one pull quote, **Selected work** (six
   cards), **More work** (every other project as a compact row, grouped by theme
   under the `#ai`, `#causal`, `#marketing`, `#forecasting` and `#product`
   anchors), **Writing** (three picks, then every essay in collapsible groups),
@@ -27,9 +28,9 @@ Plain HTML + CSS, no build step, no frameworks or external scripts. Edit
   [wavde/demand-forecasting](https://github.com/wavde/demand-forecasting).
 - `robots.txt`, `sitemap.xml`: update the URLs here if the domain changes.
 
-To add a headshot, save a square image as `assets/headshot.jpg` and replace the
-`<div class="avatar">` monogram in `index.html` with the `<img>` line in the
-comment above it.
+`assets/headshot.jpg` is the intro photo and the social preview image: a
+480×480 JPEG with its metadata stripped and everything outside the circle
+filled with the page background. To replace it, keep the same name and size.
 
 `/games/` and `/curiosity-lab/` are served by the
 [games](https://github.com/wavde/games) and

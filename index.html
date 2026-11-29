@@ -17,6 +17,11 @@
   <meta property="og:url" content="https://wavde.github.io/" />
   <meta property="og:site_name" content="Tejas Wavde" />
   <meta property="og:locale" content="en_US" />
+  <meta property="og:image" content="https://wavde.github.io/assets/headshot.jpg" />
+  <meta property="og:image:width" content="480" />
+  <meta property="og:image:height" content="480" />
+  <meta property="og:image:alt" content="Tejas Wavde" />
+  <meta name="twitter:image" content="https://wavde.github.io/assets/headshot.jpg" />
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content="Tejas Wavde · Measurement, experimentation, and causal inference" />
   <meta name="twitter:description" content="Case studies, a PyPI package, and essays on measuring AI features, A/B tests, paid media, and forecasts." />
@@ -32,10 +37,13 @@
     "@type": "Person",
     "name": "Tejas Wavde",
     "url": "https://wavde.github.io/",
+    "image": "https://wavde.github.io/assets/headshot.jpg",
     "jobTitle": "Data Scientist",
+    "worksFor": { "@type": "Organization", "name": "Microsoft" },
     "description": "Measurement, experimentation and causal inference for product decisions, including AI features and paid media.",
     "sameAs": [
       "https://github.com/wavde",
+      "https://www.linkedin.com/in/tejaswavde/",
       "https://pypi.org/project/experiment-toolkit/"
     ],
     "knowsAbout": [
@@ -68,22 +76,22 @@
 
     <section class="intro" id="top" aria-labelledby="name-h">
       <div class="intro-id">
-        <!-- Photo slot. To use a headshot, replace this div with:
-             <img class="avatar" src="assets/headshot.jpg" alt="Tejas Wavde" width="240" height="240" /> -->
-        <div class="avatar" aria-hidden="true">tw</div>
+        <img class="avatar" src="assets/headshot.jpg" alt="Tejas Wavde" width="480" height="480" fetchpriority="high" />
         <div class="intro-name">
-          <h1 id="name-h">Tejas Wavde</h1>
-          <p class="role">Data scientist · Experimentation &amp; causal inference</p>
+          <!-- Reads "Tejas / wavde", like a GitHub profile: the surname is also the handle. -->
+          <h1 id="name-h" class="name"><span class="first">Tejas</span> <span class="last">Wavde</span></h1>
+          <p class="role">Data scientist · Microsoft</p>
         </div>
       </div>
+      <p class="tagline">I like to find out what actually moved the number.</p>
       <p class="statement">
-        I measure what a product change actually did: AI features scored by LLM judges, A/B tests
-        and quasi-experiments, paid media, and forecasts. Most projects check the method against a
-        known answer and end with a decision rule.
+        Experiments and causal inference for AI features, paid media, and forecasts. Most projects
+        check the method against a known answer and end with a decision rule.
       </p>
       <nav aria-label="Profile">
         <ul class="profile-links">
           <li><a href="https://github.com/wavde" target="_blank" rel="noopener me">GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/tejaswavde/" target="_blank" rel="noopener me">LinkedIn</a></li>
           <li><a href="https://pypi.org/project/experiment-toolkit/" target="_blank" rel="noopener">PyPI</a></li>
           <li><a href="#writing">Writing</a></li>
           <li><a href="#contact">Contact</a></li>
@@ -393,8 +401,9 @@
       <div class="block-head">
         <h2 id="contact-h">Contact</h2>
       </div>
-      <p class="block-lede">The projects above are the fastest way in. Open an issue and I'll see it.</p>
+      <p class="block-lede">The projects above are the fastest way in. Message me on LinkedIn, or open an issue and I'll see it.</p>
       <ul class="profile-links">
+        <li><a href="https://www.linkedin.com/in/tejaswavde/" target="_blank" rel="noopener">LinkedIn · tejaswavde</a></li>
         <li><a href="https://github.com/wavde/wavde/issues/new" target="_blank" rel="noopener">Open an issue</a></li>
         <li><a href="https://github.com/wavde" target="_blank" rel="noopener">GitHub · @wavde</a></li>
         <li><a href="https://pypi.org/project/experiment-toolkit/" target="_blank" rel="noopener">PyPI · experiment-toolkit</a></li>
@@ -406,6 +415,7 @@
   <footer>
     <div class="container">
       <p>© <span id="year">2026</span> Tejas Wavde · <a href="https://github.com/wavde/wavde.github.io" target="_blank" rel="noopener">View source</a></p>
+      <p class="disclaimer">Views are my own and don't represent Microsoft.</p>
     </div>
   </footer>
 

@@ -151,8 +151,8 @@ code { font-family: var(--mono); font-size: 0.9em; }
   flex: none;
   display: grid;
   place-items: center;
-  width: 72px;
-  height: 72px;
+  width: 84px;
+  height: 84px;
   border-radius: 50%;
   object-fit: cover;
   background: var(--surface);
@@ -162,11 +162,25 @@ code { font-family: var(--mono); font-size: 0.9em; }
   letter-spacing: 0.02em;
 }
 .intro h1 {
-  margin: 0 0 6px;
-  font-size: 30px;
+  margin: 0 0 8px;
+  font-size: 32px;
   font-weight: 650;
-  line-height: 1.1;
+  line-height: 1.05;
   letter-spacing: -0.02em;
+}
+/* Stacked lockup: first name, then the surname styled as the handle. The
+   source text stays "Tejas Wavde" for search engines and screen readers. */
+.name .last {
+  display: block;
+  font-weight: 350;
+  color: var(--muted);
+  text-transform: lowercase;
+}
+.tagline {
+  margin: 0 0 8px;
+  max-width: var(--measure);
+  font: 600 20px/1.35 var(--serif);
+  color: var(--ink);
 }
 .role {
   margin: 0;
@@ -387,7 +401,7 @@ code { font-family: var(--mono); font-size: 0.9em; }
 .essays a:hover { color: var(--accent); text-decoration: none; }
 
 /* The font shorthand resets numeric variants, so restore lining figures. */
-.statement, .pov p, .card .takeaway, .card .meta, .role, .rows p, .essays a, .block-lede, .count {
+.statement, .tagline, .pov p, .card .takeaway, .card .meta, .role, .rows p, .essays a, .block-lede, .count {
   font-variant-numeric: lining-nums;
 }
 
@@ -400,6 +414,7 @@ footer {
   color: var(--muted);
 }
 footer p { margin: 0; }
+footer .disclaimer { margin-top: 10px; }
 footer a {
   display: inline-block;
   padding: 13px 0;
@@ -422,13 +437,14 @@ footer a:hover { color: var(--ink); }
   }
   .intro-id { display: contents; }
   .avatar {
-    grid-row: 1 / span 3;
+    grid-row: 1 / span 4;
     width: 112px;
     height: 112px;
     font-size: 38px;
   }
   .intro-name { margin-bottom: 14px; }
-  .intro h1 { font-size: 38px; }
+  .intro h1 { font-size: 40px; }
+  .tagline { font-size: 23px; margin-bottom: 10px; }
   .statement { font-size: 19px; }
   .pov { margin: 28px 0 48px 140px; }
   .pov p { font-size: 20px; }
