@@ -33,10 +33,15 @@ Plain HTML + CSS, no build step, no frameworks or external scripts. Edit
 - `assets/thumb-*.svg`: original thumbnails. Bar and line charts plot only
   numbers published in the linked repo; the rest are labelled illustrations.
   They follow `prefers-color-scheme` on their own. The six on the home page use
-  13px+ type so they stay legible on a phone; the others are older and unused.
+  12.5px+ type so they stay legible on a phone; the others are older and unused.
 - `assets/demand-forecasting/`: figures copied from
   [wavde/demand-forecasting](https://github.com/wavde/demand-forecasting).
 - `robots.txt`, `sitemap.xml`: update the URLs here if the domain changes.
+- `.github/checks/consistency.py`: checks that the essay list and themes match
+  [wavde/wavde](https://github.com/wavde/wavde/tree/main/writing), that every count
+  quoted about another repo (case studies, SQL problems, games) and the PyPI version are
+  current, that links resolve, and that no file has an em or en dash. It runs on every
+  push and weekly; the same script runs in wavde/wavde.
 
 `assets/headshot.jpg` is the intro photo and the social preview image: a
 480×480 JPEG with its metadata stripped and everything outside the circle
